@@ -1,13 +1,18 @@
-
 <?php
 ini_set("display_errors", "1");
 error_reporting(E_ALL);
+
+session_start();
 
 $errors = [];
 
 $name = "";
 $score = "";
 $section = "";
+
+if (!isset($_SESSION["students"])) {
+    $_SESSION["students"] = [];
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $name = trim($_POST["name"] ?? "");
@@ -28,6 +33,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!in_array($section, ["3-A", "3-B"], true)) {
         $errors["section"] = "Choose a valid section.";
+    }
+
+    if (!$errors) {
+        $_SESSION["students"][] = [
+            "name" => $name,
+            "score" => $score,
+            "section" => $section
+        ];
+
+        header("Location: class-list.php?saved=1");
+        exit;
     }
 }
 
@@ -109,9 +125,5 @@ require __DIR__ . "/header.php";
 
     <button type="submit">Submit Student</button>
 </form>
-
-<?php if ($_SERVER["REQUEST_METHOD"] === "POST" && !$errors): ?>
-    <p>Form submitted successfully. All fields are valid.</p>
-<?php endif; ?>
 
 <?php require __DIR__ . "/footer.php"; ?>
