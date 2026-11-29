@@ -10,6 +10,13 @@ $students = [
     ["name" => "Week7 ni Velarde", "score" => 68]
 ];
 
+$class = "BSIT-3B";
+
+function showClass(string $class): void
+{
+    echo "<p>Class: " . htmlspecialchars($class) . "</p>";
+}
+
 function transmute(int $score): string
 {
     if ($score >= 90) {
@@ -20,6 +27,22 @@ function transmute(int $score): string
         return "Failed";
     }
 }
+
+function countPassing(array $rows): int
+{
+    $count = 0;
+
+    foreach ($rows as $student) {
+        if ($student["score"] >= 75) {
+            $count++;
+        }
+    }
+
+    return $count;
+}
+
+$totalScore = array_sum(array_column($students, "score"));
+$average = $totalScore / count($students);
 ?>
 
 <!DOCTYPE html>
@@ -49,6 +72,8 @@ function transmute(int $score): string
 <body>
     <h1>Class List</h1>
 
+    <?php showClass($class); ?>
+
     <table>
         <thead>
             <tr>
@@ -67,5 +92,8 @@ function transmute(int $score): string
             <?php endforeach; ?>
         </tbody>
     </table>
+
+    <p>Students passing: <?= countPassing($students) ?></p>
+    <p>Class average: <?= number_format($average, 2) ?></p>
 </body>
 </html>
