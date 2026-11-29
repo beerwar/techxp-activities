@@ -92,7 +92,8 @@ require __DIR__ . "/header.php";
         name="name"
         maxlength="60"
         value="<?= htmlspecialchars($name) ?>"
-    >
+        required    
+        >
 
     <?php if (isset($errors["name"])): ?>
         <p class="err"><?= htmlspecialchars($errors["name"]) ?></p>
@@ -106,14 +107,15 @@ require __DIR__ . "/header.php";
         min="0"
         max="100"
         value="<?= htmlspecialchars($score) ?>"
-    >
+        required
+        >
 
     <?php if (isset($errors["score"])): ?>
         <p class="err"><?= htmlspecialchars($errors["score"]) ?></p>
     <?php endif; ?>
 
     <label for="section">Section</label>
-    <select id="section" name="section">
+    <select id="section" name="section" required>
         <option value="">Choose section</option>
         <option value="3-A" <?= $section === "3-A" ? "selected" : "" ?>>3-A</option>
         <option value="3-B" <?= $section === "3-B" ? "selected" : "" ?>>3-B</option>
