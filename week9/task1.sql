@@ -1,4 +1,4 @@
--- WEEK 9 LESSON 1 - TASK 1: Student org schema (students, events, registrations)
+-- WEEK 9 LESSON 1
 
 DROP TABLE IF EXISTS org_registrations;
 DROP TABLE IF EXISTS org_events;
