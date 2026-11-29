@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 03:00 AM
+-- Generation Time: Nov 30, 2026 at 03:14 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.3.30
 
@@ -34,6 +34,15 @@ CREATE TABLE `loans` (
   `due_date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `loans`
+--
+
+INSERT INTO `loans` (`id`, `member_id`, `book_title`, `due_date`) VALUES
+(1, 1, 'Clean Code', '2026-12-10'),
+(2, 1, 'The Pragmatic Programmer', '2026-12-20'),
+(6, 2, 'Database Design', '2026-12-15');
+
 -- --------------------------------------------------------
 
 --
@@ -44,6 +53,14 @@ CREATE TABLE `members` (
   `id` int(10) UNSIGNED NOT NULL,
   `name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`id`, `name`) VALUES
+(1, 'Agaw'),
+(2, 'Arnold');
 
 --
 -- Indexes for dumped tables
@@ -70,13 +87,13 @@ ALTER TABLE `members`
 -- AUTO_INCREMENT for table `loans`
 --
 ALTER TABLE `loans`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `members`
 --
 ALTER TABLE `members`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
