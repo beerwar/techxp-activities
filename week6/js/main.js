@@ -1,11 +1,4 @@
-const students = [
-    { id: 1, name: "Ana", score: 88, section: "3-A" },
-    { id: 2, name: "Ben", score: 92, section: "3-A" },
-    { id: 3, name: "Cara", score: 70, section: "3-B" },
-    { id: 4, name: "David", score: 85, section: "3-B" },
-    { id: 5, name: "Ella", score: 65, section: "3-A" }
-];
-
+let students = [];
 let nextStudentId = 6;
 let currentFilter = "all";
 
@@ -43,8 +36,6 @@ function renderCurrentList() {
         render(students);
     }
 }
-
-renderCurrentList();
 
 document.querySelector("#showAll").addEventListener("click", () => {
     currentFilter = "all";
@@ -110,3 +101,18 @@ list.addEventListener("click", (e) => {
         renderCurrentList();
     }
 });
+
+async function loadStudents() {
+    const response = await fetch("students.json");
+
+    if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    students = data;
+    renderCurrentList();
+}
+
+loadStudents().catch(error => console.error(error));
