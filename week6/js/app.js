@@ -1,3 +1,4 @@
+
 let students = [];
 let nextStudentId = 6;
 let currentFilter = "all";
@@ -5,6 +6,8 @@ let currentFilter = "all";
 const list = document.querySelector("#list");
 const form = document.querySelector("#add-form");
 const message = document.querySelector("#message");
+const status = document.querySelector("#status");
+const refreshButton = document.querySelector("#refreshButton");
 
 function render(rows) {
     list.textContent = "";
@@ -103,9 +106,8 @@ list.addEventListener("click", (e) => {
 });
 
 async function loadStudents() {
-    const status = document.querySelector("#status");
-
     status.textContent = "Loading…";
+    refreshButton.disabled = true;
 
     try {
         const response = await fetch("students.json");
@@ -128,7 +130,12 @@ async function loadStudents() {
     } catch (error) {
         console.error(error);
         status.textContent = "Couldn't load the student list. Please try again.";
+
+    } finally {
+        refreshButton.disabled = false;
     }
 }
+
+refreshButton.addEventListener("click", loadStudents);
 
 loadStudents();
