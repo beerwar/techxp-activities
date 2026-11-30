@@ -19,6 +19,15 @@ if (!$student) {
   <h1><?= htmlspecialchars($student["full_name"]) ?></h1>
   <p>Email: <?= htmlspecialchars($student["email"]) ?></p>
   <p>Year level: <?= (int)$student["year_level"] ?></p>
+
+  <p>
+    <a href="edit-student.php?id=<?= (int)$student["id"] ?>">Edit</a>
+    <form method="post" action="delete-student.php" style="display:inline"
+          onsubmit="return confirm('Delete this student and their enrolments?');">
+      <input type="hidden" name="id" value="<?= (int)$student["id"] ?>">
+      <button>Delete</button>
+    </form>
+  </p>
   <p><a href="students.php">Back to the list</a></p>
 </body>
 </html>

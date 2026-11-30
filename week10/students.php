@@ -13,17 +13,31 @@ $students = $pdo->query(
 <body>
   <h1>Students</h1>
 
+  <?php if (isset($_GET["deleted"])): ?>
+    <p>Student deleted.</p>
+  <?php endif; ?>
+
+  <p><a href="add-student.php">Add a student</a></p>
+
   <?php if (!$students): ?>
     <p>No students yet.</p>
   <?php else: ?>
     <table border="1" cellpadding="6">
-      <tr><th>Name</th><th>Email</th><th>Year</th><th></th></tr>
+      <tr><th>Name</th><th>Email</th><th>Year</th><th>Actions</th></tr>
       <?php foreach ($students as $s): ?>
         <tr>
           <td><?= htmlspecialchars($s["full_name"]) ?></td>
           <td><?= htmlspecialchars($s["email"]) ?></td>
           <td><?= (int)$s["year_level"] ?></td>
-          <td><a href="student.php?id=<?= (int)$s["id"] ?>">View</a></td>
+          <td>
+            <a href="student.php?id=<?= (int)$s["id"] ?>">View</a>
+            <a href="edit-student.php?id=<?= (int)$s["id"] ?>">Edit</a>
+            <form method="post" action="delete-student.php" style="display:inline"
+                  onsubmit="return confirm('Delete this student and their enrolments?');">
+              <input type="hidden" name="id" value="<?= (int)$s["id"] ?>">
+              <button>Delete</button>
+            </form>
+          </td>
         </tr>
       <?php endforeach; ?>
     </table>
