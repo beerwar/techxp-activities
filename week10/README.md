@@ -1,0 +1,3 @@
+Week 10 Lesson 1 - Task 3:
+
+If password_hash had been VARCHAR(60): A bcrypt hash from password_hash() is exactly 60 characters today, so it would fit and the login would work at first. But PASSWORD_DEFAULT is designed to change as better algorithms come along, and those hashes can be longer than 60 characters. A VARCHAR(60) column would cut a longer hash off, with at most a warning and no error in the code. Every password_verify() would then fail, because it would be comparing against a damaged hash, so nobody could log in. Nothing in the PHP would point at the column as the cause. VARCHAR(255) leaves room for hashes to grow.
