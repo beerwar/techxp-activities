@@ -63,29 +63,63 @@ SELECT (SELECT COUNT(*) FROM students)    AS students,
        (SELECT COUNT(*) FROM enrollments) AS enrollments;
 
 
--- Q1: all students sorted by name (expect 8 rows)
+-- Agaw, Arnold, Beerwar, BenLuga, MaUlanNa, Student 7, Student 8, Week10 ni Velarde
 SELECT id, full_name, year_level
 FROM   students
 ORDER BY full_name;
 
--- Q2: students in year 3 or 4, highest year first, then by name (expect 5 rows)
+-- Arnold, Student 7, Week10 ni Velarde, Agaw, MaUlanNa
 SELECT full_name, year_level
 FROM   students
 WHERE  year_level IN (3, 4)
 ORDER BY year_level DESC, full_name ASC;
 
--- Q3: subjects whose code starts with IT3 (expect 3 rows; GE101 is excluded)
+-- Web Systems Technologies, Information Management, Systems Integration
 SELECT code, title, units
 FROM   subjects
 WHERE  code LIKE 'IT3%';
 
--- Q4: ungraded enrolments - grade is NULL, so IS NULL and never = NULL (expect 4 rows)
+-- id, student_id, subject_id (3, 1, 3) (5, 2, 2) (7, 3, 1) (14, 6, 4)
 SELECT id, student_id, subject_id
 FROM   enrollments
 WHERE  grade IS NULL;
 
--- Q5: the first 5 students alphabetically after skipping the first 3 (expect 5 rows)
+-- BenLuga, MaUlanNa, Student 7, Student 8, Week10 ni Velarde
 SELECT full_name
 FROM   students
 ORDER BY full_name
 LIMIT  5 OFFSET 3;
+
+
+-- full_name, code, grade (Agaw, IT311, 1.75) (Agaw, IT312, 2.00) (Agaw, IT321, NULL) (Arnold, IT311, 2.25) (Arnold, IT312, NULL) (Arnold, IT321, 1.75) (Beerwar, IT311, NULL) (Beerwar, IT312, 1.50) (Beerwar, GE101, 2.00) (BenLuga, IT311, 3.00) (BenLuga, IT321, 2.50) (MaUlanNa, IT311, 1.25) (MaUlanNa, IT312, 1.75) (MaUlanNa, GE101, NULL) (Student 7, IT321, 2.00) (Week10 ni Velarde, IT311, NULL) (Week10 ni Velarde, IT312, 1.50) (Week10 ni Velarde, GE101, 2.00))
+SELECT s.full_name, sub.code, e.grade
+FROM   enrollments e
+JOIN   students s   ON s.id   = e.student_id
+JOIN   subjects sub ON sub.id = e.subject_id
+ORDER BY s.full_name, sub.code;
+
+-- full_name (BenLuga, Student 8)
+SELECT s.full_name
+FROM   students s
+LEFT JOIN enrollments e ON e.student_id = s.id
+WHERE  e.id IS NULL
+ORDER BY s.full_name;
+
+-- code, enrolled, graded, avg_grade (GE101, 4, 3, 1.83) (IT311, 6, 5, 2.08) (IT312, 5, 4, 1.88) (IT321, 5, 5, 2.00)
+SELECT sub.code,
+       COUNT(*)                 AS enrolled,
+       COUNT(e.grade)           AS graded,
+       ROUND(AVG(e.grade), 2)   AS avg_grade
+FROM   enrollments e
+JOIN   subjects sub ON sub.id = e.subject_id
+GROUP BY sub.code
+ORDER BY sub.code;
+
+-- code, enrolled (IT311, 6) (IT312, 5) (IT321, 5)
+SELECT sub.code,
+       COUNT(*) AS enrolled
+FROM   enrollments e
+JOIN   subjects sub ON sub.id = e.subject_id
+GROUP BY sub.code
+HAVING COUNT(*) > 3
+ORDER BY enrolled DESC, sub.code;
