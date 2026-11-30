@@ -6,3 +6,7 @@ If password_hash had been VARCHAR(60): A bcrypt hash from password_hash() is exa
 Week 10 Lesson 2 - Task 1:
 
 The first ' closed the string that my code opened, so everything after it stopped being data and became SQL. OR '1'='1' is always true, so the WHERE matched every row and the first user came back. The -- started a comment, which disabled the leftover closing quote.
+
+Week 10 Lesson 2 - Task 2: 
+
+The structure of the query was fixed before my input arrived, so MySQL didn't read the payload as SQL. It just searched for a user whose email is literally ' OR 1=1 #, found nobody, and fetch() returned false.
