@@ -10,3 +10,7 @@ The first ' closed the string that my code opened, so everything after it stoppe
 Week 10 Lesson 2 - Task 2: 
 
 The structure of the query was fixed before my input arrived, so MySQL didn't read the payload as SQL. It just searched for a user whose email is literally ' OR 1=1 #, found nobody, and fetch() returned false.
+
+Week 10 Lesson 2 Task 3:
+
+ERROR 1142 (42000): DROP command denied to user 'wst_app'@'localhost' for table `wst_week9`.`drop_test`
