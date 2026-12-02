@@ -8,11 +8,20 @@
 <body>
   <h1>Students</h1>
 
+  <h2>Add a student</h2>
+  <form id="add-form">
+    <p><label>Name <input id="name" name="name"></label></p>
+    <p><label>Email <input id="email" name="email"></label></p>
+    <button type="submit">Add</button>
+  </form>
+  <p id="form-message"></p>
+
+  <h2>All students</h2>
   <p id="status">Loading…</p>
   <ul id="students"></ul>
 
   <script>
-    async function showStudents() {
+    async function loadStudents() {
       const status = document.querySelector("#status");
       const ul = document.querySelector("#students");
 
@@ -23,7 +32,7 @@
         }
         const list = await res.json();
 
-        ul.replaceChildren();                       // clear the list before filling it
+        ul.replaceChildren();
 
         if (list.length === 0) {
           status.textContent = "No students yet.";
@@ -33,7 +42,7 @@
         status.textContent = "";
         list.forEach(s => {
           const li = document.createElement("li");
-          li.textContent = s.name;                
+          li.textContent = s.name;
           ul.appendChild(li);
         });
       } catch (err) {
@@ -42,7 +51,42 @@
       }
     }
 
-    showStudents();
+    document.querySelector("#add-form").addEventListener("submit", async (event) => {
+      event.preventDefault();                      
+
+      const message = document.querySelector("#form-message");
+      const button  = event.target.querySelector("button");
+      message.textContent = "";
+      button.disabled = true;
+
+      try {
+        const res = await fetch("api/students.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name:  document.querySelector("#name").value,
+            email: document.querySelector("#email").value
+          })
+        });
+        const body = await res.json();
+
+        if (!res.ok) {
+          message.textContent = body.error || "Could not add the student.";
+          return;
+        }
+
+        event.target.reset();
+        message.textContent = "Added " + body.name + ".";
+        await loadStudents();                       
+      } catch (err) {
+        message.textContent = "Network problem. Please try again.";
+        console.error(err);
+      } finally {
+        button.disabled = false;                    
+      }
+    });
+
+    loadStudents();
   </script>
 </body>
 </html>
