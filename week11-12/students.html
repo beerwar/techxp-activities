@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students from my API</title>
+</head>
+<body>
+  <h1>Students</h1>
+
+  <p id="status">Loading…</p>
+  <ul id="students"></ul>
+
+  <script>
+    async function showStudents() {
+      const status = document.querySelector("#status");
+      const ul = document.querySelector("#students");
+
+      try {
+        const res = await fetch("api/students.php");
+        if (!res.ok) {
+          throw new Error("The API answered " + res.status);
+        }
+        const list = await res.json();
+
+        ul.replaceChildren();                       // clear the list before filling it
+
+        if (list.length === 0) {
+          status.textContent = "No students yet.";
+          return;
+        }
+
+        status.textContent = "";
+        list.forEach(s => {
+          const li = document.createElement("li");
+          li.textContent = s.name;                
+          ul.appendChild(li);
+        });
+      } catch (err) {
+        status.textContent = "Could not load students.";
+        console.error(err);
+      }
+    }
+
+    showStudents();
+  </script>
+</body>
+</html>
