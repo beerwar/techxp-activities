@@ -8,6 +8,11 @@
 <body>
   <h1>Students</h1>
 
+  <p>
+    <label>API key <input id="key" type="password" size="70" autocomplete="off"></label>
+    <button id="load" type="button">Load students</button>
+  </p>
+
   <h2>Add a student</h2>
   <form id="add-form">
     <p><label>Name <input id="name" name="name"></label></p>
@@ -17,28 +22,36 @@
   <p id="form-message"></p>
 
   <h2>All students</h2>
-  <p id="status">Loading…</p>
+  <p id="status">Enter your API key, then press Load students.</p>
   <ul id="students"></ul>
 
   <script>
+    function authHeaders(extra = {}) {
+      const key = document.querySelector("#key").value.trim();
+      return { ...extra, "Authorization": "Bearer " + key };
+    }
+
     async function loadStudents() {
       const status = document.querySelector("#status");
       const ul = document.querySelector("#students");
 
       try {
-        const res = await fetch("api/students.php");
+        const res = await fetch("api/students.php", { headers: authHeaders() });
+        if (res.status === 401) {
+          ul.replaceChildren();
+          status.textContent = "Unauthorized: check your API key.";
+          return;
+        }
         if (!res.ok) {
           throw new Error("The API answered " + res.status);
         }
         const list = await res.json();
 
         ul.replaceChildren();
-
         if (list.length === 0) {
           status.textContent = "No students yet.";
           return;
         }
-
         status.textContent = "";
         list.forEach(s => {
           const li = document.createElement("li");
@@ -51,8 +64,10 @@
       }
     }
 
+    document.querySelector("#load").addEventListener("click", loadStudents);
+
     document.querySelector("#add-form").addEventListener("submit", async (event) => {
-      event.preventDefault();                      
+      event.preventDefault();
 
       const message = document.querySelector("#form-message");
       const button  = event.target.querySelector("button");
@@ -62,7 +77,7 @@
       try {
         const res = await fetch("api/students.php", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: authHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({
             name:  document.querySelector("#name").value,
             email: document.querySelector("#email").value
@@ -77,16 +92,14 @@
 
         event.target.reset();
         message.textContent = "Added " + body.name + ".";
-        await loadStudents();                       
+        await loadStudents();
       } catch (err) {
         message.textContent = "Network problem. Please try again.";
         console.error(err);
       } finally {
-        button.disabled = false;                    
+        button.disabled = false;
       }
     });
-
-    loadStudents();
   </script>
 </body>
 </html>
