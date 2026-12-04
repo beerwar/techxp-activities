@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/canvas.css">
     <link rel="stylesheet" href="css/svg.css">
     <script src="js/canvas.js" defer></script>
+    <script src="js/gallery.js" defer></script>
 </head>
 
 <body>
@@ -93,6 +94,18 @@
     </header>
 
     <main class="wrap">
+        <div class="gallery-filter">
+            <label for="dish-search">Search dishes</label>
+            <input
+                type="search"
+                id="dish-search"
+                placeholder="Search for a dish..."
+                autocomplete="off"
+            >
+
+            <p id="filter-status" role="status">Showing all 6 dishes.</p>
+        </div>
+
         <section class="gallery" aria-label="Filipino dishes">
             <figure>
                 <img

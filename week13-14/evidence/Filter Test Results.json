@@ -1,0 +1,67 @@
+{
+  "initialCount": 6,
+  "cases": [
+    {
+      "query": "CHICKEN",
+      "visible": [
+        "Fried Chicken",
+        "Chicken Adobo"
+      ],
+      "status": "Showing 2 of 6 dishes."
+    },
+    {
+      "query": "  pares  ",
+      "visible": [
+        "Beef Pares"
+      ],
+      "status": "Showing 1 of 6 dishes."
+    },
+    {
+      "query": "pizza",
+      "visible": [],
+      "status": "No dishes found."
+    },
+    {
+      "query": "<script>",
+      "visible": [],
+      "status": "No dishes found."
+    },
+    {
+      "query": "",
+      "visible": [
+        "Beef Pares",
+        "Fried Chicken",
+        "Chicken Adobo",
+        "Lumpia",
+        "Pancit",
+        "Leche Flan"
+      ],
+      "status": "Showing 6 of 6 dishes."
+    },
+    {
+      "query": "flan",
+      "visible": [
+        "Leche Flan"
+      ],
+      "status": "Showing 1 of 6 dishes."
+    },
+    {
+      "query": "",
+      "visible": [
+        "Beef Pares",
+        "Fried Chicken",
+        "Chicken Adobo",
+        "Lumpia",
+        "Pancit",
+        "Leche Flan"
+      ],
+      "status": "Showing 6 of 6 dishes."
+    }
+  ],
+  "originalImageRequirements": true,
+  "labelAndStatus": true,
+  "canvasButton": true,
+  "svgHover": true,
+  "mobileNoOverflow": true,
+  "javascriptExceptions": []
+}
