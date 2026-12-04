@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12 - Live Messages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            box-sizing: border-box;
+            padding: 8px;
+            width: 100%;
+        }
+
+        button {
+            padding: 8px 14px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+
+<body>
+    <p><a href="app.html">Student List</a></p>
+
+    <h1>Live Messages</h1>
+    <p>Checks for new messages every five seconds.</p>
+
+    <label for="api-key">API key (local lab)</label>
+    <input
+        id="api-key"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+    >
+
+    <button id="start" type="button">Start Polling</button>
+    <button
+        id="stop"
+        type="button"
+        disabled
+    >Stop Polling</button>
+
+    <p id="status" role="status" aria-live="polite">Enter your key to start.</p>
+
+    <ul id="messages" aria-live="polite"></ul>
+    <script>
+        const apiKey = document.getElementById("api-key");
+        const start = document.getElementById("start");
+        const stop = document.getElementById("stop");
+        const status = document.getElementById("status");
+        const list = document.getElementById("messages");
+        let since = 0;
+        let timer = null;
+        let busy = false;
+
+        async function poll() {
+            if (timer === null || document.hidden || busy) {
+                return;
+            }
+
+            busy = true;
+            const activeTimer = timer;
+
+            try {
+                const res = await fetch("api/messages.php?since=" + since, {
+                    headers: {
+                        Authorization: "Bearer " + apiKey.value.trim()
+                    },
+                    cache: "no-store"
+                });
+
+                if (timer !== activeTimer) {
+                    return;
+                }
+
+                if (res.status === 401) {
+                    stopPolling();
+                    status.textContent = "Invalid API key. Enter your key and try again.";
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error("Server said " + res.status);
+                }
+
+                const result = await res.json();
+
+                if (timer !== activeTimer) {
+                    return;
+                }
+
+                for (const message of result.data) {
+                    const li = document.createElement("li");
+                    li.textContent = message.message + " (" + message.created_at + ")";
+                    list.appendChild(li);
+                }
+
+                since = result.latest;
+                status.textContent = document.hidden
+                    ? "Paused: tab is hidden."
+                    : "Live — last ID: " + since + " | " + result.data.length + " new message(s).";
+            } catch (err) {
+                if (timer === activeTimer) {
+                    status.textContent = "Could not load messages. Retrying in 5 seconds.";
+                    console.error(err);
+                }
+            } finally {
+                busy = false;
+            }
+        }
+
+        function stopPolling() {
+            clearInterval(timer);
+            timer = null;
+            start.disabled = false;
+            stop.disabled = true;
+            apiKey.disabled = false;
+            status.textContent = "Polling stopped.";
+        }
+
+        start.addEventListener("click", () => {
+            if (timer !== null || busy) {
+                return;
+            }
+
+            if (!apiKey.value.trim()) {
+                status.textContent = "Enter your API key first.";
+                return;
+            }
+
+            list.replaceChildren();
+            since = 0;
+            start.disabled = true;
+            stop.disabled = false;
+            apiKey.disabled = true;
+            status.textContent = "Connecting...";
+            timer = setInterval(poll, 5000);
+            poll();
+        });
+
+        stop.addEventListener("click", stopPolling);
+        document.addEventListener("visibilitychange", () => {
+            if (timer !== null) {
+                status.textContent = document.hidden ? "Paused: tab is hidden." : "Resuming polling...";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -119,3 +119,45 @@ After removing 90 temporary test records, my local database has 15 students, inc
 The app displays Page 1 of 3, Page 2 of 3 and Page 3 of 3, with no repeats. The Next button is disabled on the last page. The API key guard still applies.
 
 Evidence: images/Pagination Page 1.png, images/Pagination Page 2.png and images/Pagination Page 3.png.
+
+
+Week 12 Lesson 2 - Task 3:
+
+My live messages page uses the existing API key guard. The messages endpoint accepts since, fetches only rows with a higher ID, and returns data and latest. The query uses a prepared statement, ORDER BY id ASC and a limit of 100 rows per response.
+
+Database setup in wst_week9:
+
+```sql
+CREATE TABLE messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  message VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+GRANT SELECT ON wst_week9.messages TO 'wst_week12'@'localhost';
+```
+
+My messages.html page sends one request every 5000 milliseconds while polling is enabled and the tab is visible. It appends new messages using textContent and updates since to the latest returned ID. An in-progress request prevents overlapping polls. A failed request keeps the existing messages and allows the next tick to retry.
+
+| Test | Actual result |
+|---|---|
+| Request without API key | HTTP 401, JSON error |
+| Initial polling interval | 4992 ms, then 4988 ms in a repeat test |
+| No new rows | {"data":[],"latest":2}, 22 bytes |
+| Hidden tab for 6.2 seconds | Zero additional polling requests |
+| New message from phpMyAdmin | ID 3 appeared without reloading; literal b tags displayed as text |
+| Timing retest | ID 4 appeared 4174 ms after SQL form submission, 3801 ms after the row was observed in the database |
+| MySQL stopped | HTTP 500, existing 3 messages retained; friendly retry message |
+| MySQL restarted | Polling resumed on the same page, with no duplicate messages |
+
+The first successful phpMyAdmin insert took 7596 ms from form submission to display, including SQL form processing. The second test measured the time from the new row being visible in the database as well, and the message appeared within five seconds.
+
+Example SQL used to add a message through phpMyAdmin:
+
+```sql
+INSERT INTO messages (message) VALUES ('Kulit: Live polling confirmed.');
+```
+
+The page starts at since=0 and advances the cursor as messages arrive. It does not reload the whole list on every poll. Switching away from the tab pauses requests; returning allows polling to resume. After the database restart, the privilege tables, students table and messages table all passed CHECK TABLE. My previous student records remain intact.
+
+Evidence: images/Live Message Received.png, images/Polling MySQL Stopped.png, images/Polling Recovered.png and images/Polling New Message Timing.png.
