@@ -1,16 +1,5 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
-ini_set('display_errors', '0');
-
-function respond(int $status, array $data): void {
-    http_response_code($status);
-    echo json_encode($data);
-    exit;
-}
-
-if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
-    respond(403, ['error' => 'Local access only.']);
-}
+require __DIR__ . '/guard.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 if (!in_array($method, ['GET', 'POST'], true)) {
@@ -51,8 +40,6 @@ if ($method === 'POST') {
 }
 
 try {
-    require __DIR__ . '/../db.php';
-
     if ($method === 'GET') {
         $students = $pdo->query(
             'SELECT id, full_name, email FROM students ORDER BY full_name'

@@ -60,3 +60,29 @@ Duplicate emails are handled using SQLSTATE 23000 and driver code 1062. Prepared
 The warning test was performed on the isolated local copy of the actual endpoint. The original source was restored, and display_errors is disabled in the finished endpoint so PHP error details stay in the logs. The completed code was then moved to week12 after Task 2 was committed. Local access remains restricted; no public write endpoint was deployed.
 
 Evidence: images/Student Created.png
+
+
+Week 12 Lesson 2 - Task 1:
+
+My API uses the api_keys table in wst_week9 with a foreign key to users.id, a unique 32-character api_key, label, created_at, last_used and revoked_at. The key belongs to my existing Beerwar account (user id 1) and was generated using bin2hex(random_bytes(16)). The raw key is stored privately outside the repository and web root. The local lab stores the key in the database as plaintext; a production system should store a hash instead and use HTTPS.
+
+Both of my endpoints now require api/guard.php before accessing student data. The guard checks the Authorization: Bearer header, looks up the key with a prepared statement and requires revoked_at IS NULL. Missing, malformed and incorrect keys all receive the same 401 response, followed by exit.
+
+| Endpoint | No key | Wrong key | Valid key |
+|---|---|---|---|
+| api/students.php | 401 | 401 | 200, 11 students |
+| api/student.php?id=1 | 401 | 401 | 200, Agaw |
+
+Actual response body for the rejected requests:
+
+```json
+{"error":"Invalid API key","code":"unauthorized"}
+```
+
+No student records were returned with any 401 response. POST without a key also returned 401; authenticated POST without a name returned 400. An authenticated request for id 99999 still returned 404.
+
+My app accepts a key entered into a password field and sends it in the Authorization header for GET and POST. The key is not hard-coded or saved by the application. Browser testing confirmed that the list is empty without a key and shows all 11 students with a valid key.
+
+Evidence: images/API Key Required.png and images/Authenticated Students.png (key masked).
+
+The database account was granted SELECT on api_keys only, in addition to its existing SELECT and INSERT on students. This is a localhost-only exercise; no live TechXP deployment was made.

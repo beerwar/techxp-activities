@@ -49,6 +49,14 @@
     <h1>Student List</h1>
     <p>Students loaded from the PHP API.</p>
 
+    <label for="api-key">API key (local lab)</label>
+    <input
+        id="api-key"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+    >
+
     <button id="refresh" type="button">Refresh Students</button>
 
     <p id="status" role="status" aria-live="polite"></p>
@@ -97,6 +105,13 @@
         const form = document.getElementById("create-form");
         const save = document.getElementById("save");
         const createStatus = document.getElementById("create-status");
+        const apiKey = document.getElementById("api-key");
+
+        function authHeaders() {
+            return {
+                Authorization: "Bearer " + apiKey.value.trim()
+            };
+        }
 
         async function loadStudents() {
             list.replaceChildren();
@@ -104,7 +119,15 @@
             refresh.disabled = true;
 
             try {
-                const res = await fetch("api/students.php", { cache: "no-store" });
+                const res = await fetch("api/students.php", {
+                    cache: "no-store",
+                    headers: authHeaders()
+                });
+
+                if (res.status === 401) {
+                    status.textContent = "Invalid API key. Enter your key and refresh.";
+                    return;
+                }
 
                 if (!res.ok) {
                     throw new Error("Server said " + res.status);
@@ -144,7 +167,7 @@
                 const res = await fetch("api/students.php", {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        ...authHeaders(), "Content-Type": "application/json"
                     },
                     body: JSON.stringify(data)
                 });
@@ -171,6 +194,10 @@
         });
 
         refresh.addEventListener("click", loadStudents);
+        apiKey.addEventListener("input", () => {
+            list.replaceChildren();
+            status.textContent = "Refresh to load students with this key.";
+        });
         loadStudents();
     </script>
 </body>
