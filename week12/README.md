@@ -37,3 +37,26 @@ The new record has id 11. The list displayed the literal text <b>Test</b> — we
 | MySQL restarted | HTTP 200, 10 students loaded again |
 
 The first restart returned a successful API response but then MySQL stopped unexpectedly during a follow-up check. A second restart restored service. Subsequent CHECK TABLE results for mysql.db, mysql.tables_priv, and wst_week9.students were all OK. Week 10, Week 12, and local phpMyAdmin responded normally. Existing student records were preserved; only the test record was added.
+
+
+Week 12 Lesson 1 - Task 3:
+
+Added the POST branch to api/students.php and an Add Student form to app.html. The form sends JSON using fetch and JSON.stringify. PHP reads php://input, validates the name, email and year level, uses a prepared INSERT and returns the created record with HTTP 201.
+
+The local wst_week12 account has SELECT and INSERT access to wst_week9.students only.
+
+| Test | Actual result |
+|---|---|
+| Create from app.html | 201 Created, Lugaw added, id 12 |
+| POST without name | 400, {"error":"Name is required and must be at most 120 characters."} |
+| Duplicate email | 409, {"error":"Email already exists."} |
+| Deliberate PHP warning in GET | Warning appeared in the response and JSON.parse failed |
+| After removing the warning | 200, valid JSON with 11 students |
+
+Created record: {"id":12,"full_name":"Lugaw","email":"week12-create@example.invalid"}
+
+Duplicate emails are handled using SQLSTATE 23000 and driver code 1062. Prepared statements are still necessary because any HTTP client can send input directly to an endpoint, not just our own JavaScript. They separate data from SQL commands.
+
+The warning test was performed on the isolated local copy of the actual endpoint. The original source was restored, and display_errors is disabled in the finished endpoint so PHP error details stay in the logs. The completed code was then moved to week12 after Task 2 was committed. Local access remains restricted; no public write endpoint was deployed.
+
+Evidence: images/Student Created.png
