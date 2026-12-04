@@ -48,3 +48,61 @@ Apache error log (relevant excerpts):
 The PHP response was blank because display_errors was off. The error log still showed the exact file and line. Production sites hide technical errors from visitors so they do not expose internal paths or code details.
 
 The automated Edge network capture showed index.html returning 200 and style.css returning 404. After restoring the PHP code and the original CSS filename, both returned 200 again. Tests were performed using Desktop Commander in a separate local XAMPP folder.
+
+
+Week 11 Lesson 1 - Task 3:
+
+Project: Week 3 - Diwata Pares
+
+Backups: httpd.conf.bak, extra/httpd-vhosts.conf.bak and hosts.bak in C:\xampp\apache\conf.
+
+Windows hosts mapping:
+
+```text
+127.0.0.1 carinderia.test
+```
+
+Virtual host in httpd-vhosts.conf:
+
+```apache
+<VirtualHost *:80>
+    ServerName localhost
+    DocumentRoot "C:/xampp/htdocs"
+</VirtualHost>
+
+<VirtualHost *:80>
+    ServerName carinderia.test
+    DocumentRoot "C:/xampp/htdocs/carinderia"
+    <Directory "C:/xampp/htdocs/carinderia">
+        Options Indexes FollowSymLinks
+        AllowOverride Options
+        Require local
+    </Directory>
+</VirtualHost>
+```
+
+Apache syntax test: Syntax OK. The project loaded at http://carinderia.test/ after restarting Apache.
+
+Added .htaccess inside carinderia/images:
+
+```apache
+Options -Indexes
+```
+
+| Request | Before | After |
+|---|---:|---:|
+| carinderia.test/images/ | 200 (file listing) | 403 (Forbidden) |
+| carinderia.test/ | 200 | 200 |
+| carinderia.test/images/pares.svg | 200 | 200 |
+
+Access log:
+
+```text
+127.0.0.1 - - [04/Dec/2026:13:27:30 +0800] "GET /images/ HTTP/1.1" 200 1430
+127.0.0.1 - - [04/Dec/2026:13:27:41 +0800] "GET /images/ HTTP/1.1" 403 304
+127.0.0.1 - - [04/Dec/2026:13:27:41 +0800] "GET /images/pares.svg HTTP/1.1" 200 907
+```
+
+Options -Indexes is a security setting because it prevents visitors from browsing the filenames inside a folder, although it does not block direct access to known public files.
+
+The original Week 3 files were kept unchanged. ChatGPT assisted with configuration, backups and HTTP tests through Desktop Commander; the Windows hosts mapping, Apache restart and browser verification were performed by the student.
