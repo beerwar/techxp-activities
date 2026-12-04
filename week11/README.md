@@ -184,3 +184,43 @@ post_max_size = 8M
 ```
 
 The runtime value and the setting in the active file match. No permanent Apache or PHP configuration changes were made.
+
+
+Week 11 Lesson 2 - Task 3:
+
+Used a copy of the Week 8 add-student.php form in week11. The original Week 8 form was kept unchanged.
+
+Test data: Agaw, score 85, section 3-A, and 9 MiB of extra text. The total POST body was 9,437,223 bytes, exceeding the active post_max_size of 8M (8,388,608 bytes).
+
+Before the guard:
+
+```text
+Name is required.
+Score must be a number.
+Choose a valid section.
+```
+
+PHP discarded the POST fields before the form validation ran, even though all three fields were filled in.
+
+After adding the guard before normal field validation:
+
+```text
+That upload was too large. The limit is 8M.
+```
+
+The three misleading validation messages no longer appeared. XAMPP also displayed a PHP startup warning for the oversized request because display_errors is enabled. The warning was recorded in the Apache error log.
+
+```text
+PHP Request Startup: POST Content-Length of 9437223 bytes exceeds the limit of 8388608 bytes in Unknown on line 0
+```
+
+Access log (before and after):
+
+```text
+::1 - - [04/Dec/2026:14:38:32 +0800] "POST /week11/add-student.php HTTP/1.1" 200 2182
+::1 - - [04/Dec/2026:14:39:14 +0800] "POST /week11/add-student.php HTTP/1.1" 200 2348
+```
+
+Both responses were HTTP 200 because PHP returned an HTML page. The log sizes are response sizes, not the size of the submitted body. A normal valid submission still returned 302 and ordinary missing-field validation still worked.
+
+No Apache or PHP configuration settings were changed. The 9 MiB test-data button is shown only for loopback requests.
