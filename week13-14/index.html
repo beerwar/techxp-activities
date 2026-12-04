@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diwata Pares | Filipino Food Gallery</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/canvas.css">
+    <script src="js/canvas.js" defer></script>
 </head>
 
 <body>
@@ -138,6 +140,23 @@
                     </p>
                 </figcaption>
             </figure>
+        </section>
+
+        <section class="canvas-card" aria-labelledby="drawing-title">
+            <h2 id="drawing-title">Canvas Drawing</h2>
+            <canvas
+                id="drawing"
+                width="360"
+                height="200"
+                role="img"
+                aria-label="A brown rectangle beside a golden circle"
+            >
+                A brown rectangle beside a golden circle.
+            </canvas>
+
+            <button id="change-color" type="button">Change Color</button>
+
+            <p id="drawing-status" role="status">Circle color: gold</p>
         </section>
     </main>
 
