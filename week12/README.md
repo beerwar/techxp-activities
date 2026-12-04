@@ -86,3 +86,36 @@ My app accepts a key entered into a password field and sends it in the Authoriza
 Evidence: images/API Key Required.png and images/Authenticated Students.png (key masked).
 
 The database account was granted SELECT on api_keys only, in addition to its existing SELECT and INSERT on students. This is a localhost-only exercise; no live TechXP deployment was made.
+
+
+Week 12 Lesson 2 - Task 2:
+
+My students API now returns paginated results using page and per_page. LIMIT and OFFSET are bound as integers, with ORDER BY id for a consistent row order. The response includes data, page, per_page, total and total_pages. My app has Previous and Next buttons and a page-size selector.
+
+The offset is calculated as (page - 1) * per_page. The page size is clamped from 1 to 100.
+
+Pagination test with 105 students (including temporary test records):
+
+| Request | Rows returned | First / last ID | Total pages |
+|---|---:|---|---:|
+| page=1&per_page=20 | 20 | 1 / 22 | 6 |
+| page=2&per_page=20 | 20 | 23 / 42 | 6 |
+| page=3&per_page=20 | 20 | 43 / 62 | 6 |
+| page=1&per_page=999999 | 100 | - | 2 |
+| page=2&per_page=999999 | 5 | - | 2 |
+
+All responses returned HTTP 200. The first three pages contained 60 different IDs. Requesting 999999 rows returned only 100, with total still equal to 105. The second clamped page returned the other 5 rows. Requesting page=0 and per_page=0 returned page 1 with 1 row.
+
+Removing ORDER BY for the test did not produce duplicate IDs between pages 1 and 2. That does not guarantee consistent order for future requests, so ORDER BY id was restored.
+
+After removing 90 temporary test records, my local database has 15 students, including four added pagination test students. With 5 students per page:
+
+| Page | Student IDs |
+|---|---|
+| 1 | 1, 2, 3, 4, 5 |
+| 2 | 6, 7, 8, 10, 11 |
+| 3 | 12, 14, 15, 16, 17 |
+
+The app displays Page 1 of 3, Page 2 of 3 and Page 3 of 3, with no repeats. The Next button is disabled on the last page. The API key guard still applies.
+
+Evidence: images/Pagination Page 1.png, images/Pagination Page 2.png and images/Pagination Page 3.png.

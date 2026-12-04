@@ -61,7 +61,28 @@
 
     <p id="status" role="status" aria-live="polite"></p>
 
+    <label for="per-page">Students per page</label>
+    <select id="per-page">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="100">100</option>
+    </select>
+
     <ul id="list"></ul>
+
+    <p id="page-info" aria-live="polite"></p>
+
+    <button
+        id="previous"
+        type="button"
+        disabled
+    >Previous</button>
+    <button
+        id="next"
+        type="button"
+        disabled
+    >Next</button>
 
     <h2>Add Student</h2>
     <form id="create-form">
@@ -106,6 +127,13 @@
         const save = document.getElementById("save");
         const createStatus = document.getElementById("create-status");
         const apiKey = document.getElementById("api-key");
+        const perPage = document.getElementById("per-page");
+        const pageInfo = document.getElementById("page-info");
+        const previous = document.getElementById("previous");
+        const next = document.getElementById("next");
+        let page = 1;
+        let totalPages = 0;
+        let loading = false;
 
         function authHeaders() {
             return {
@@ -114,12 +142,23 @@
         }
 
         async function loadStudents() {
+            if (loading) {
+                return;
+            }
+
+            loading = true;
             list.replaceChildren();
+            pageInfo.textContent = "";
+            totalPages = 0;
+            previous.disabled = true;
+            next.disabled = true;
+            perPage.disabled = true;
+            apiKey.disabled = true;
             status.textContent = "Loading students...";
             refresh.disabled = true;
 
             try {
-                const res = await fetch("api/students.php", {
+                const res = await fetch("api/students.php?page=" + page + "&per_page=" + perPage.value, {
                     cache: "no-store",
                     headers: authHeaders()
                 });
@@ -133,7 +172,8 @@
                     throw new Error("Server said " + res.status);
                 }
 
-                const students = await res.json();
+                const result = await res.json();
+                const students = result.data;
 
                 if (!Array.isArray(students)) {
                     throw new Error("Expected an array of students");
@@ -145,6 +185,9 @@
                     list.appendChild(li);
                 }
 
+                totalPages = result.total_pages;
+                page = result.page;
+                pageInfo.textContent = "Page " + page + " of " + totalPages + " | Total: " + result.total;
                 status.textContent = students.length
                     ? students.length + " students loaded."
                     : "No students found.";
@@ -153,7 +196,12 @@
                 status.textContent = "Could not load students. Please try again.";
                 console.error(err);
             } finally {
+                loading = false;
                 refresh.disabled = false;
+                perPage.disabled = false;
+                apiKey.disabled = false;
+                previous.disabled = totalPages === 0 || page <= 1;
+                next.disabled = totalPages === 0 || page >= totalPages;
             }
         }
 
@@ -194,8 +242,29 @@
         });
 
         refresh.addEventListener("click", loadStudents);
+        previous.addEventListener("click", () => {
+            if (!loading && page > 1) {
+                page--;
+                loadStudents();
+            }
+        });
+        next.addEventListener("click", () => {
+            if (!loading && page < totalPages) {
+                page++;
+                loadStudents();
+            }
+        });
+        perPage.addEventListener("change", () => {
+            page = 1;
+            loadStudents();
+        });
         apiKey.addEventListener("input", () => {
             list.replaceChildren();
+            page = 1;
+            totalPages = 0;
+            pageInfo.textContent = "";
+            previous.disabled = true;
+            next.disabled = true;
             status.textContent = "Refresh to load students with this key.";
         });
         loadStudents();

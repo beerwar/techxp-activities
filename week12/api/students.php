@@ -41,10 +41,26 @@ if ($method === 'POST') {
 
 try {
     if ($method === 'GET') {
-        $students = $pdo->query(
-            'SELECT id, full_name, email FROM students ORDER BY full_name'
-        )->fetchAll();
-        respond(200, $students);
+        $per = min(100, max(1, (int) ($_GET['per_page'] ?? 20)));
+        $page = min(
+            intdiv(PHP_INT_MAX, $per),
+            max(1, (int) ($_GET['page'] ?? 1))
+        );
+        $off = ($page - 1) * $per;
+        $total = (int) $pdo->query('SELECT COUNT(*) FROM students')->fetchColumn();
+        $stmt = $pdo->prepare(
+            'SELECT id, full_name, email FROM students ORDER BY id LIMIT ? OFFSET ?'
+        );
+        $stmt->bindValue(1, $per, PDO::PARAM_INT);
+        $stmt->bindValue(2, $off, PDO::PARAM_INT);
+        $stmt->execute();
+        respond(200, [
+            'data' => $stmt->fetchAll(),
+            'page' => $page,
+            'per_page' => $per,
+            'total' => $total,
+            'total_pages' => (int) ceil($total / $per)
+        ]);
     }
 
     $stmt = $pdo->prepare(
