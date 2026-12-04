@@ -19,3 +19,32 @@ Access log (C:\xampp\apache\logs\access.log, referrer and user-agent omitted):
 ```
 
 The HTML, CSS and JavaScript returned 200. The CSS file is empty, which explains the 0-byte body. The missing file returned 404 in both the browser and the log because Apache could not find it under the document root.
+
+
+Week 11 Lesson 1 - Task 2:
+
+| Failure | Status | Cause |
+|---|---:|---|
+| no-index/ | 403 | No index file and directory listing disabled by Options -Indexes. |
+| error.php | 500 | Uncaught RuntimeException on line 4. |
+| style.css | 404 | Renamed style.css to style-backup.css while the HTML still linked to style.css. |
+
+Access log:
+
+```text
+::1 - - [04/Dec/2026:13:08:42 +0800] "GET /week11-task2/no-index/ HTTP/1.1" 403 298
+::1 - - [04/Dec/2026:13:08:52 +0800] "GET /week11-task2/error.php HTTP/1.1" 500 -
+::1 - - [04/Dec/2026:13:09:23 +0800] "GET /week11-task2/index.html?check=broken-css HTTP/1.1" 200 183
+::1 - - [04/Dec/2026:13:09:23 +0800] "GET /week11-task2/style.css HTTP/1.1" 404 295
+```
+
+Apache error log (relevant excerpts):
+
+```text
+[Fri Dec 04 13:08:42.193874 2026] AH01276: Cannot serve directory C:/xampp/htdocs/week11-task2/no-index/: No matching DirectoryIndex ... found, and server-generated directory index forbidden by Options directive
+[Fri Dec 04 13:08:52.221119 2026] PHP Fatal error: Uncaught RuntimeException: Week 11 Task 2 deliberate failure in C:\xampp\htdocs\week11-task2\error.php:4
+```
+
+The PHP response was blank because display_errors was off. The error log still showed the exact file and line. Production sites hide technical errors from visitors so they do not expose internal paths or code details.
+
+The automated Edge network capture showed index.html returning 200 and style.css returning 404. After restoring the PHP code and the original CSS filename, both returned 200 again. Tests were performed using Desktop Commander in a separate local XAMPP folder.
