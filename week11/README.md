@@ -133,3 +133,54 @@ Tested on http://carinderia.test/server-check.php on December 4, 2026.
 | Correct key | 200 |
 
 The diagnostic page uses a random secret verified with hash_equals and its SHA-256 hash. The actual key is stored temporarily outside the repository. Access is also restricted to localhost. No server configuration was changed.
+
+
+Week 11 Lesson 2 - Task 2:
+
+1. Server software
+
+PHP SERVER_SOFTWARE: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.3.30
+
+Browser network response (http://carinderia.test/):
+
+```text
+HTTP status: 200
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.3.30
+```
+
+Both sources report the same Apache version.
+
+2. Is .htaccess being read?
+
+A temporary folder with index.html and .htaccess was tested. The nonsense line `!!! this is not a directive !!!` was added and then removed.
+
+```text
+Before: 200
+With nonsense directive: 500
+After restore: 200
+```
+
+Apache error log: `C:/xampp/htdocs/carinderia/htaccess-test/.htaccess: Invalid command '!!!', perhaps misspelled or defined by a module not included in the server configuration`
+
+Access log:
+
+```text
+127.0.0.1 - - [04/Dec/2026:14:21:55 +0800] "GET /htaccess-test/ HTTP/1.1" 200 60
+127.0.0.1 - - [04/Dec/2026:14:21:55 +0800] "GET /htaccess-test/ HTTP/1.1" 500 638
+127.0.0.1 - - [04/Dec/2026:14:21:56 +0800] "GET /htaccess-test/ HTTP/1.1" 200 60
+```
+
+If the page had continued returning 200 with the nonsense line, I would conclude that .htaccess was not being read, possibly because AllowOverride was disabled or the file was in the wrong location. The temporary test folder was removed after restoring the valid rule.
+
+3. Active php.ini
+
+php_ini_loaded_file(): C:\xampp\php\php.ini
+ini_get("post_max_size"): 8M
+
+Located in php.ini on line 691:
+
+```ini
+post_max_size = 8M
+```
+
+The runtime value and the setting in the active file match. No permanent Apache or PHP configuration changes were made.
