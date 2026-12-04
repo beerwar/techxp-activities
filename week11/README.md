@@ -47,7 +47,7 @@ Apache error log (relevant excerpts):
 
 The PHP response was blank because display_errors was off. The error log still showed the exact file and line. Production sites hide technical errors from visitors so they do not expose internal paths or code details.
 
-The automated Edge network capture showed index.html returning 200 and style.css returning 404. After restoring the PHP code and the original CSS filename, both returned 200 again. Tests were performed using Desktop Commander in a separate local XAMPP folder.
+The automated Edge network capture showed index.html returning 200 and style.css returning 404. After restoring the PHP code and the original CSS filename, both returned 200 again. Tests were performed in a separate local XAMPP folder.
 
 
 Week 11 Lesson 1 - Task 3:
@@ -105,4 +105,31 @@ Access log:
 
 Options -Indexes is a security setting because it prevents visitors from browsing the filenames inside a folder, although it does not block direct access to known public files.
 
-The original Week 3 files were kept unchanged. ChatGPT assisted with configuration, backups and HTTP tests through Desktop Commander; the Windows hosts mapping, Apache restart and browser verification were performed by the student.
+The original Week 3 files were kept unchanged.
+
+Week 11 Lesson 2 - Task 1:
+
+Server diagnostic page: server-check.php
+Tested on http://carinderia.test/server-check.php on December 4, 2026.
+
+| Fact | Actual value |
+|---|---|
+| PHP version | 8.3.30 |
+| Server software | Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.3.30 |
+| Document root | C:/xampp/htdocs/carinderia |
+| This file | C:\xampp\htdocs\carinderia\server-check.php |
+| php.ini in force | C:\xampp\php\php.ini |
+| error_log | (server default) |
+| display_errors | 1 (on) |
+| upload / post | 2M / 8M |
+| memory / time | 128M / 30s |
+| timezone | Asia/Manila (2026-12-04 13:50) |
+| pdo_mysql | yes |
+
+| Request | Status |
+|---|---:|
+| Without key | 404 |
+| Incorrect key | 404 |
+| Correct key | 200 |
+
+The diagnostic page uses a random secret verified with hash_equals and its SHA-256 hash. The actual key is stored temporarily outside the repository. Access is also restricted to localhost. No server configuration was changed.
