@@ -25,3 +25,19 @@ The canvas section below my gallery uses the 2D context to draw a brown rectangl
 | Accessible description | Updates with the circle color |
 | Mobile viewport (390 px) | No horizontal overflow |
 | JavaScript exceptions | None |
+
+
+
+Weeks 13-14 - Task 3: Hand-write an SVG Icon Challenge
+
+My Diwata Pares header logo uses inline SVG with a circle, rectangles and text. The viewBox keeps the graphic proportional when it is resized. CSS fill colors change from brown to green on hover and keyboard focus.
+
+| Test | Result |
+|---|---|
+| Circle, rectangles and text | Displayed correctly |
+| Mouse hover | Brown to green |
+| Mouse leaves logo | Returns to brown |
+| Keyboard focus | Changes to green |
+| Mobile viewport (390 px) | No horizontal overflow |
+
+The logo includes a title and description for accessibility. Tasks 1-3 are combined in index.html, with the original gallery section unchanged. The SVG is in the header and the canvas is below the gallery.
