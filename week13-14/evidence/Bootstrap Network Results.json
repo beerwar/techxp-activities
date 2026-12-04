@@ -1,0 +1,274 @@
+{
+  "viewport": "1200x1440 DPR 1",
+  "cacheDisabled": true,
+  "settings": {
+    "offline": false,
+    "latency": 2000,
+    "downloadThroughput": 50000,
+    "uploadThroughput": 50000,
+    "connectionType": "cellular3g"
+  },
+  "method": "Fresh browser profiles; network events, loadEventEnd; scroll to bottom and back after load to include all six lazy images.",
+  "results": [
+    {
+      "name": "Original CSS",
+      "url": "http://localhost/week13-14/",
+      "requests": 11,
+      "bytes": 311194,
+      "loadMs": 4890,
+      "finishMs": 13596,
+      "entries": [
+        {
+          "url": "http://localhost/week13-14/",
+          "start": 1913602.388559,
+          "type": "Document",
+          "status": 200,
+          "mime": "text/html",
+          "cached": false,
+          "bytes": 8939,
+          "end": 1913605.133192
+        },
+        {
+          "url": "http://localhost/week13-14/css/style.css",
+          "start": 1913605.030474,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1825,
+          "end": 1913607.205113
+        },
+        {
+          "url": "http://localhost/week13-14/css/canvas.css",
+          "start": 1913605.031032,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1027,
+          "end": 1913607.17821
+        },
+        {
+          "url": "http://localhost/week13-14/css/svg.css",
+          "start": 1913605.031186,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1284,
+          "end": 1913607.144763
+        },
+        {
+          "url": "http://localhost/week13-14/js/canvas.js",
+          "start": 1913605.031341,
+          "type": "Script",
+          "status": 200,
+          "mime": "text/javascript",
+          "cached": false,
+          "bytes": 1373,
+          "end": 1913607.111154
+        },
+        {
+          "url": "http://localhost/week13-14/images/pares-400.webp",
+          "start": 1913607.270563,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 22637,
+          "end": 1913612.02497
+        },
+        {
+          "url": "http://localhost/week13-14/images/fried-chicken-800.webp",
+          "start": 1913607.271834,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 57409,
+          "end": 1913614.345372
+        },
+        {
+          "url": "http://localhost/week13-14/images/adobo-800.webp",
+          "start": 1913607.274056,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 51627,
+          "end": 1913614.004352
+        },
+        {
+          "url": "http://localhost/week13-14/images/lumpia-800.webp",
+          "start": 1913607.274292,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 23689,
+          "end": 1913612.119929
+        },
+        {
+          "url": "http://localhost/week13-14/images/pancit-800.webp",
+          "start": 1913607.274422,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 83408,
+          "end": 1913615.455691
+        },
+        {
+          "url": "http://localhost/week13-14/images/leche-flan-800.webp",
+          "start": 1913607.27452,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 57976,
+          "end": 1913615.98422
+        }
+      ]
+    },
+    {
+      "name": "Bootstrap 5.3.3",
+      "url": "http://localhost/week13-14/bootstrap/",
+      "requests": 13,
+      "bytes": 626234,
+      "loadMs": 10814,
+      "finishMs": 19511,
+      "entries": [
+        {
+          "url": "http://localhost/week13-14/bootstrap/",
+          "start": 1913619.745466,
+          "type": "Document",
+          "status": 200,
+          "mime": "text/html",
+          "cached": false,
+          "bytes": 10259,
+          "end": 1913622.009913
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/vendor/bootstrap-5.3.3.min.css",
+          "start": 1913621.852896,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 233116,
+          "end": 1913630.429417
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/css/style.css",
+          "start": 1913621.853527,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1389,
+          "end": 1913623.982227
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/css/canvas.css",
+          "start": 1913621.853718,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1027,
+          "end": 1913624.013528
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/css/svg.css",
+          "start": 1913621.8539,
+          "type": "Stylesheet",
+          "status": 200,
+          "mime": "text/css",
+          "cached": false,
+          "bytes": 1284,
+          "end": 1913623.924457
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/js/canvas.js",
+          "start": 1913621.854092,
+          "type": "Script",
+          "status": 200,
+          "mime": "text/javascript",
+          "cached": false,
+          "bytes": 1373,
+          "end": 1913623.951868
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/vendor/bootstrap-5.3.3.bundle.min.js",
+          "start": 1913622.011827,
+          "type": "Script",
+          "status": 200,
+          "mime": "text/javascript",
+          "cached": false,
+          "bytes": 81040,
+          "end": 1913627.312837
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/pares-400.webp",
+          "start": 1913630.546036,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 22637,
+          "end": 1913635.25753
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/fried-chicken-800.webp",
+          "start": 1913630.546284,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 57409,
+          "end": 1913637.663055
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/adobo-800.webp",
+          "start": 1913630.546431,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 51627,
+          "end": 1913637.214278
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/lumpia-800.webp",
+          "start": 1913630.54655,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 23689,
+          "end": 1913635.616073
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/pancit-800.webp",
+          "start": 1913630.546667,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 83408,
+          "end": 1913638.745454
+        },
+        {
+          "url": "http://localhost/week13-14/bootstrap/images/leche-flan-800.webp",
+          "start": 1913630.546766,
+          "type": "Image",
+          "status": 200,
+          "mime": "image/webp",
+          "cached": false,
+          "bytes": 57976,
+          "end": 1913639.256538
+        }
+      ]
+    }
+  ]
+}

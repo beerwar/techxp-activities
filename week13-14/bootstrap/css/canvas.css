@@ -1,0 +1,42 @@
+.canvas-card {
+    margin-top: 24px;
+    background: white;
+    border: 1px solid #e6d9c8;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 480px;
+}
+
+canvas {
+    display: block;
+    width: 360px;
+    max-width: 100%;
+    height: auto;
+    background: #fff8e9;
+    border: 1px solid #e6d9c8;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 16px;
+    color: white;
+    background: #54251d;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #813b24;
+}
+
+button:focus-visible {
+    outline: 2px solid #813b24;
+    outline-offset: 3px;
+}
+
+#drawing-status {
+    margin-bottom: 0;
+}

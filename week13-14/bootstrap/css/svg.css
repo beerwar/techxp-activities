@@ -1,0 +1,62 @@
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.pares-logo {
+    display: block;
+    width: 168px;
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    background: #fff8e9;
+    border-radius: 12px;
+}
+
+.header-copy {
+    min-width: 0;
+}
+
+@media (max-width: 599px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pares-logo {
+        width: 144px;
+    }
+}
+
+.logo-circle,
+.name-band {
+    fill: #54251d;
+}
+
+.bowl {
+    fill: #eab676;
+}
+
+.steam {
+    fill: #fff8e9;
+}
+
+.logo-name {
+    fill: #fff8e9;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pares-logo:hover .logo-circle,
+.pares-logo:hover .name-band,
+.pares-logo:focus-visible .logo-circle,
+.pares-logo:focus-visible .name-band {
+    fill: #198754;
+}
+
+.pares-logo:focus-visible {
+    outline: 2px solid #198754;
+    outline-offset: 4px;
+}

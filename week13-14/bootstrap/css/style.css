@@ -1,0 +1,85 @@
+body {
+    font-family: system-ui, sans-serif;
+    color: #30251d;
+    background: #f9f4eb;
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 960px;
+}
+
+header {
+    background: #54251d;
+    color: #fff8e9;
+    padding: 24px 0;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    line-height: inherit;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+}
+
+header p {
+    margin: 8px 0;
+}
+
+figure {
+    background: white;
+    border: 1px solid #e6d9c8;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+figure img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+
+.credit {
+    font-size: 0.8rem;
+    color: #5d5145;
+    margin: 0;
+}
+
+a {
+    color: #813b24;
+    text-underline-offset: 3px;
+}
+
+a:focus-visible {
+    outline: 2px solid #813b24;
+    outline-offset: 3px;
+}
+
+footer {
+    border-top: 1px solid #e6d9c8;
+    font-size: 0.85rem;
+}
+
+
+footer p {
+    margin: 1em 0;
+}
+
+#drawing-status {
+    margin-top: 1em;
+}

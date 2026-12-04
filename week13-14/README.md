@@ -41,3 +41,29 @@ My Diwata Pares header logo uses inline SVG with a circle, rectangles and text. 
 | Mobile viewport (390 px) | No horizontal overflow |
 
 The logo includes a title and description for accessibility. Tasks 1-3 are combined in index.html, with the original gallery section unchanged. The SVG is in the header and the canvas is below the gallery.
+
+
+Weeks 13-14 - Task 4: Rebuild It in Bootstrap, Then Price the Decision Core
+
+The original page is unchanged. The Bootstrap version is in bootstrap/index.html, with Bootstrap 5.3.3 CSS and bundle JavaScript saved in vendor/. The copy uses a container, a row with g-3 gutters, and col-12 col-md-6 col-lg-4 for each dish.
+
+Both versions display six lazy-loaded images, the SVG logo and the working canvas. The layouts were checked at 390, 768 and 1200 px, with one, two and three columns respectively. Bootstrap uses its standard 768 and 992 px breakpoints instead of the original 600 and 900 px breakpoints.
+
+Network comparison
+
+Microsoft Edge DevTools Protocol network measurement, cache disabled, fresh browser profile for each page, 1200 x 1440 viewport at DPR 1. Slow 3G settings: 400 kbps download and upload, 2000 ms emulated latency. Both pages were scrolled to the bottom and back after the load event to ensure all six lazy images loaded.
+
+| Version | Requests | Transferred bytes | Load time | Finish time (all requests) |
+|---|---:|---:|---:|---:|
+| Original CSS | 11 | 311,194 | 4.890 s | 13.596 s |
+| Bootstrap 5.3.3 | 13 | 626,234 | 10.814 s | 19.511 s |
+
+The transferred byte totals come from completed network requests, including response headers. Load time is the browser load event; finish time includes the lazy-loaded images. These are individual measured runs, not averages.
+
+Evidence: evidence/Bootstrap Network Results.json, evidence/Original Slow 3G.png and evidence/Bootstrap Slow 3G.png.
+
+Framework trade-off
+
+Bootstrap made the gallery easier to organize because the container, row, gutters and column classes replaced my handwritten grid and its responsive media queries. I kept custom CSS for the colors, image cropping, SVG logo and canvas so the page still looked like Diwata Pares. The local Bootstrap files also worked with internet requests blocked. However, the network measurements show that the framework increased transferred data by 315,040 bytes and the load time by 5.924 seconds. The extra CSS and JavaScript are expensive for a simple gallery, especially on a slow connection. I would keep the original CSS for this small website because it is lighter and already meets the requirements. For a larger project with many pages, forms and repeated components, Bootstrap could save development time and make layouts more consistent. I would still measure its performance and only keep the framework if those benefits justified the additional download cost.
+
+Bootstrap release: https://github.com/twbs/bootstrap/releases/tag/v5.3.3 (MIT license included in vendor/LICENSE.txt).
