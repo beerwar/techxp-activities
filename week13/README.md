@@ -25,3 +25,14 @@ Responsive Image Test
 | Mobile | pares-400.webp |
 
 The width and height attributes reserve space for the images, preventing layout shift during the tested reloads.
+
+Week 13 Lesson 1 - Task 3: Break It Deliberately Challenge
+
+| Fault | Symptom and diagnosis | Fix |
+|---|---|---|
+| Wrong filename case | Windows returned 200; a temporary case-sensitive Apache rule reproduced a 404 in Network. | Restored the lowercase path; HTTP 200. |
+| Missing width and height | Under Slow 3G, existing CSS prevented movement. With its aspect-ratio rule removed and the delayed image request triggered manually, the caption moved down 314.42 px. | Restored the dimensions; 0 px movement. |
+| Unmuted autoplay | Video stayed paused at 0 seconds. A diagnostic play() call logged NotAllowedError because the user had not interacted with the page. | Removed autoplay and retained controls. |
+| Invalid VTT timestamp | Changing the first timestamp's period to a comma removed the first cue; only three cues remained. | Restored the period; all four cues loaded and the first caption appeared during muted playback. |
+
+The test changes were reversed. The original gallery, video and captions remain functional.
