@@ -39,38 +39,49 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+
 <body>
-    <h1>Login</h1>
+    <main class="container py-4">
+        <div class="form-panel card mx-auto">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Login</h1>
 
-    <?php if ($error !== ""): ?>
-        <p><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
+                <?php if ($error !== ""): ?>
+                    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($error) ?></div>
+                <?php endif; ?>
 
-    <form method="POST" action="login.php">
-        <label for="email">Email:</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?= htmlspecialchars($email) ?>"
-        >
+                <form method="post" action="login.php">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            value="<?= htmlspecialchars($email) ?>"
+                        >
+                    </div>
 
-        <label for="password">Password:</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-        >
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-control">
+                    </div>
 
-        <button type="submit">Login</button>
-    </form>
+                    <button class="btn btn-primary" type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="vendor/bootstrap-5.3.3.bundle.min.js"></script>
 </body>
 </html>

@@ -18,18 +18,11 @@ $q = $_GET["q"] ?? "";
 $q = is_string($q) ? trim($q) : "";
 $orderBy = "ORDER BY $col $dir";
 
-if ($q !== "") {
-    $stmt = $pdo->prepare(
-        "SELECT id, full_name, email, year_level FROM {$tablePrefix}students
-         WHERE full_name LIKE ? $orderBy"
-    );
-    $stmt->execute(["%" . $q . "%"]);
-    $students = $stmt->fetchAll();
-} else {
-    $students = $pdo->query(
-        "SELECT id, full_name, email, year_level FROM {$tablePrefix}students $orderBy"
-    )->fetchAll();
-}
+$students = $pdo->query(
+    "SELECT id, full_name, email, year_level FROM {$tablePrefix}students $orderBy"
+)->fetchAll();
+
+$studentData = json_encode($students, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
 
 function sortUrl(string $key, string $currentKey, string $currentDir, string $q): string {
     $next = ($key === $currentKey && $currentDir === "ASC") ? "desc" : "asc";
@@ -47,11 +40,18 @@ function sortUrl(string $key, string $currentKey, string $currentDir, string $q)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Students</title>
     <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <script defer src="js/students.js"></script>
+    <script defer src="vendor/alpine-3.14.1.min.js"></script>
 </head>
 
 <body>
-    <main class="container py-4">
+    <main
+        class="container py-4"
+        x-data="studentList"
+        data-students="<?= htmlspecialchars($studentData, ENT_QUOTES, 'UTF-8') ?>"
+        data-search="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>"
+    >
         <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <h1 class="mb-0">Students</h1>
             <a class="btn btn-primary" href="add-student.php">Add a student</a>
@@ -61,7 +61,7 @@ function sortUrl(string $key, string $currentKey, string $currentDir, string $q)
             <p class="alert alert-success" role="status">Student deleted.</p>
         <?php endif; ?>
 
-        <form method="get" class="row g-2 align-items-end mb-3">
+        <form method="get" class="row g-2 align-items-end mb-3" @submit.prevent>
             <div class="col-12 col-md-8">
                 <label for="q" class="form-label">Search by name</label>
                 <input
@@ -70,22 +70,26 @@ function sortUrl(string $key, string $currentKey, string $currentDir, string $q)
                     name="q"
                     class="form-control"
                     value="<?= htmlspecialchars($q) ?>"
+                    x-model="search"
                 >
             </div>
             <input type="hidden" name="sort" value="<?= htmlspecialchars($key) ?>">
             <input type="hidden" name="dir" value="<?= strtolower($dir) ?>">
             <div class="col-auto">
-                <button class="btn btn-primary">Search</button>
+                <button class="btn btn-primary" type="submit">Search</button>
             </div>
             <div class="col-auto">
-                <a class="btn btn-outline-secondary" href="students.php">Show all</a>
+                <button class="btn btn-outline-secondary" type="button" @click="search = ''">Show all</button>
             </div>
         </form>
 
         <nav class="d-flex flex-wrap gap-3 mb-4" aria-label="Sort students">
             <span>Sort by:</span>
             <?php foreach ($allowed as $k => $column): ?>
-                <a href="<?= htmlspecialchars(sortUrl($k, $key, $dir, $q)) ?>">
+                <a
+                    href="<?= htmlspecialchars(sortUrl($k, $key, $dir, $q)) ?>"
+                    :href="sortLink('<?= $k ?>', '<?= $k === $key && $dir === 'ASC' ? 'desc' : 'asc' ?>')"
+                >
                     <?= ucfirst($k) ?>
                     <?php if ($k === $key): ?>
                         <span aria-label="<?= $dir === "ASC" ? "ascending" : "descending" ?>">
@@ -96,17 +100,23 @@ function sortUrl(string $key, string $currentKey, string $currentDir, string $q)
             <?php endforeach; ?>
         </nav>
 
-        <?php if (!$students): ?>
-            <p>No students match "<?= htmlspecialchars($q) ?>".</p>
-        <?php else: ?>
+        <p x-cloak aria-live="polite" x-text="matchingStudents.length + ' of ' + students.length + ' students'"></p>
+        <p x-cloak x-show="matchingStudents.length === 0" role="status">No students match your search.</p>
+        <noscript><p>JavaScript is required for live filtering. All students are shown below.</p></noscript>
+
+        <?php if ($students): ?>
             <div class="row g-3">
-                <?php foreach ($students as $student): ?>
-                    <div class="col-12 col-md-6 col-lg-4">
+                <?php foreach ($students as $index => $student): ?>
+                    <div
+                        class="col-12 col-md-6 col-lg-4"
+                        x-data="{ student: students[<?= $index ?>] }"
+                        x-show="matches(student)"
+                    >
                         <article class="card h-100">
                             <div class="card-body d-flex flex-column">
-                                <h2 class="card-title h5"><?= htmlspecialchars($student["full_name"]) ?></h2>
-                                <p class="student-email mb-2"><?= htmlspecialchars($student["email"]) ?></p>
-                                <p>Year level: <?= (int)$student["year_level"] ?></p>
+                                <h2 class="card-title h5" x-text="student.full_name"><?= htmlspecialchars($student["full_name"]) ?></h2>
+                                <p class="student-email mb-2" x-text="student.email"><?= htmlspecialchars($student["email"]) ?></p>
+                                <p>Year level: <span x-text="student.year_level"><?= (int)$student["year_level"] ?></span></p>
 
                                 <div class="student-actions">
                                     <a class="btn btn-primary" href="student.php?id=<?= (int)$student["id"] ?>">View</a>

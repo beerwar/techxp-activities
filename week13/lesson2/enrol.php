@@ -55,49 +55,56 @@ $subjects = $pdo->query("SELECT id, code, title, slots_left FROM {$tablePrefix}s
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Enrol</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrol</title>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+
 <body>
-  <h1>Enrol a student</h1>
+    <main class="container py-4">
+        <div class="form-panel card mx-auto">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Enrol a student</h1>
 
-  <?php if (isset($_GET["done"])): ?>
-    <p>Enrolled.</p>
-  <?php endif; ?>
+                <?php if (isset($_GET["done"])): ?>
+                    <div class="alert alert-success" role="status">Enrolled.</div>
+                <?php endif; ?>
 
-  <?php foreach ($errors as $err): ?>
-    <p><?= htmlspecialchars($err) ?></p>
-  <?php endforeach; ?>
+                <?php foreach ($errors as $err): ?>
+                    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($err) ?></div>
+                <?php endforeach; ?>
 
-  <form method="post">
-    <p>
-      <label>Student
-        <select name="student_id">
-          <?php foreach ($students as $s): ?>
-            <option value="<?= (int)$s["id"] ?>">
-              <?= htmlspecialchars($s["full_name"]) ?>
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-    </p>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="student_id" class="form-label">Student</label>
+                        <select id="student_id" name="student_id" class="form-select">
+                            <?php foreach ($students as $student): ?>
+                                <option value="<?= (int)$student["id"] ?>"><?= htmlspecialchars($student["full_name"]) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
 
-    <p>
-      <label>Subject
-        <select name="subject_id">
-          <?php foreach ($subjects as $sub): ?>
-            <option value="<?= (int)$sub["id"] ?>">
-              <?= htmlspecialchars($sub["code"] . " - " . $sub["title"]) ?>
-              (<?= (int)$sub["slots_left"] ?> slots left)
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-    </p>
+                    <div class="mb-3">
+                        <label for="subject_id" class="form-label">Subject</label>
+                        <select id="subject_id" name="subject_id" class="form-select">
+                            <?php foreach ($subjects as $subject): ?>
+                                <option value="<?= (int)$subject["id"] ?>">
+                                    <?= htmlspecialchars($subject["code"] . " - " . $subject["title"]) ?>
+                                    (<?= (int)$subject["slots_left"] ?> slots left)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
 
-    <button>Enrol</button>
-  </form>
+                    <button class="btn btn-primary">Enrol</button>
+                    <a class="btn btn-outline-secondary" href="students.php">Back to students</a>
+                </form>
+            </div>
+        </div>
+    </main>
 
-  <p><a href="students.php">Back to students</a></p>
+    <script src="vendor/bootstrap-5.3.3.bundle.min.js"></script>
 </body>
 </html>
