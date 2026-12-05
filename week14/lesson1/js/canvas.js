@@ -2,6 +2,10 @@ const canvas = document.querySelector("#orders");
 const ctx = canvas.getContext("2d");
 const button = document.querySelector("#redraw");
 
+const chart = document.querySelector("#orders-svg");
+const bars = document.querySelector("#order-bars");
+const selection = document.querySelector("#selected-bar");
+
 let orders = [45, 80, 60, 95, 35];
 
 function drawCanvas() {
@@ -51,11 +55,59 @@ function drawCanvas() {
 
 if (ctx) {
     drawCanvas();
-
-    button.addEventListener("click", () => {
-        orders = orders.map(() => Math.floor(Math.random() * 100) + 1);
-        drawCanvas();
-    });
-} else {
-    button.disabled = true;
 }
+
+function drawSvg() {
+    const chartHeight = chart.viewBox.baseVal.height;
+    const columnWidth = chart.viewBox.baseVal.width / orders.length;
+    const barWidth = 30;
+
+    bars.replaceChildren();
+    selection.textContent = "Click a bar to see its value.";
+
+    orders.forEach((value, index) => {
+        const center = columnWidth * (index + 0.5);
+        const top = chartHeight - value;
+        const message = "Bar " + (index + 1) + ": " + value + " orders";
+
+        const bar = document.createElementNS(chart.namespaceURI, "rect");
+        bar.setAttribute("x", center - barWidth / 2);
+        bar.setAttribute("y", top);
+        bar.setAttribute("width", barWidth);
+        bar.setAttribute("height", value);
+        bar.setAttribute("role", "button");
+        bar.setAttribute("tabindex", "0");
+        bar.setAttribute("aria-label", message);
+
+        bar.addEventListener("click", () => {
+            selection.textContent = message;
+        });
+
+        bar.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                selection.textContent = message;
+            }
+        });
+
+        const label = document.createElementNS(chart.namespaceURI, "text");
+        label.setAttribute("x", center);
+        label.setAttribute("y", top - 5);
+        label.setAttribute("text-anchor", "middle");
+        label.textContent = value;
+
+        bars.append(bar, label);
+    });
+}
+
+drawSvg();
+
+button.addEventListener("click", () => {
+    orders = orders.map(() => Math.floor(Math.random() * 100) + 1);
+
+    if (ctx) {
+        drawCanvas();
+    }
+
+    drawSvg();
+});

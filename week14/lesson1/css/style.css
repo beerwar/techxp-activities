@@ -53,3 +53,13 @@ figcaption {
     font-weight: 700;
     letter-spacing: 1px;
 }
+
+#order-bars rect {
+    fill: #196438;
+    cursor: pointer;
+}
+
+#order-bars rect:hover,
+#order-bars rect:focus-visible {
+    fill: #a44220;
+}

@@ -111,6 +111,17 @@
 
             <p><button id="redraw" type="button">Redraw chart</button></p>
         </section>
+
+        <section>
+            <h2 id="svg-heading">Daily orders in SVG</h2>
+
+            <p id="selected-bar" role="status">Click a bar to see its value.</p>
+
+            <svg id="orders-svg" viewBox="0 0 280 125" width="280" height="125"
+                role="group" aria-labelledby="svg-heading">
+                <g id="order-bars"></g>
+            </svg>
+        </section>
     </main>
 </body>
 </html>
