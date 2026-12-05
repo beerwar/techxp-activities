@@ -1,0 +1,79 @@
+:root {
+    --bs-primary: #800020;
+    --bs-link-color: var(--bs-primary);
+    --bs-link-hover-color: color-mix(in srgb, var(--bs-primary) 75%, black);
+    --bs-focus-ring-color: color-mix(in srgb, var(--bs-primary) 25%, transparent);
+}
+
+body {
+    background-color: #f8f1f3;
+}
+
+h1 {
+    color: var(--bs-primary);
+}
+
+a:not(.btn) {
+    color: var(--bs-link-color);
+}
+
+a:not(.btn):hover {
+    color: var(--bs-link-hover-color);
+}
+
+a:not(.btn):focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-link-hover-color);
+    --bs-btn-hover-border-color: var(--bs-link-hover-color);
+    --bs-btn-active-bg: var(--bs-link-hover-color);
+    --bs-btn-active-border-color: var(--bs-link-hover-color);
+    --bs-btn-disabled-bg: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-link-hover-color);
+    --bs-btn-active-border-color: var(--bs-link-hover-color);
+}
+
+.btn-primary:focus-visible,
+.btn-outline-secondary:focus-visible,
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.form-control:focus {
+    border-color: var(--bs-primary);
+}
+
+.card {
+    border-color: #e6d5da;
+}
+
+.card-title,
+.student-email {
+    overflow-wrap: anywhere;
+}
+
+.student-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.student-actions form {
+    margin: 0;
+}
