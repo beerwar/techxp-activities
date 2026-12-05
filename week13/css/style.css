@@ -96,3 +96,22 @@ footer {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+.video-card {
+    margin-top: 24px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e6d9c8;
+    border-radius: 12px;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+}
+
+.video-card .credit {
+    margin-top: 8px;
+}

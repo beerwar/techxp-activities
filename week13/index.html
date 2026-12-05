@@ -129,11 +129,38 @@
                 </figcaption>
             </figure>
         </section>
+
+        <section class="video-card" aria-labelledby="video-title">
+            <h2 id="video-title">A Look in the Kitchen</h2>
+            <video
+                controls
+                width="640"
+                height="360"
+                poster="images/cooking-poster.webp"
+                preload="metadata"
+            >
+                <source src="media/cooking.webm" type="video/webm">
+                <source src="media/cooking.mp4" type="video/mp4">
+                <track
+                    kind="captions"
+                    src="media/captions.vtt"
+                    srclang="en"
+                    label="English"
+                    default
+                >
+                Your browser cannot play this video.
+                <a href="media/cooking.mp4" download>Download the clip</a>.
+            </video>
+
+            <p class="credit">
+                Video: <a href="https://www.pexels.com/video/food-frying-853865/">Coverr</a>
+                &middot; <a href="https://www.pexels.com/license/">Pexels License</a>
+            </p>
+        </section>
     </main>
 
     <footer class="wrap">
         <p>Week 13 - Lesson 1</p>
-        <p>Photos resized and converted to WebP; cropped to fit gallery cards.</p>
     </footer>
 </body>
 </html>

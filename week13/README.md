@@ -4,7 +4,7 @@ I created a gallery of six Filipino dishes with meaningful alt text, width and h
 
 I resized the original images, converted them to WebP, and compressed them to reduce their file sizes.
 
-**Network Comparison**
+Network Comparison
 
 | Measurement | Before | After |
 |---|---:|---:|
@@ -16,7 +16,7 @@ I resized the original images, converted them to WebP, and compressed them to re
 
 I reduced the gallery's image weight from 9.597 MB to 251 KB, a reduction of approximately 97.38%.
 
-**Responsive Image Test**
+Responsive Image Test
 
 | Viewport | Selected image |
 |---|---|
