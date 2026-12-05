@@ -1,0 +1,55 @@
+body {
+    margin: 1rem;
+    font-family: system-ui, sans-serif;
+    background: #fff8e9;
+    color: #54251d;
+}
+
+figure {
+    margin: 1.5rem 0;
+}
+
+figcaption {
+    margin-top: 0.25rem;
+}
+
+.icon {
+    display: block;
+    height: auto;
+}
+
+.icon-small {
+    width: 24px;
+}
+
+.icon-medium {
+    width: 96px;
+}
+
+.icon-large {
+    width: 300px;
+}
+
+.icon:hover {
+    color: #196438;
+}
+
+.logo-circle,
+.name-band {
+    fill: currentColor;
+}
+
+.bowl {
+    fill: #eab676;
+}
+
+.steam {
+    fill: #fff8e9;
+}
+
+.logo-name {
+    fill: #fff8e9;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
