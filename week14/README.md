@@ -34,3 +34,18 @@ Other differences:
 The main security defect is missing access control in the vague version. Both versions use bound parameters, so I did not find an obvious SQL injection issue.
 
 Both outputs came from separate ChatGPT temporary chats and passed PHP syntax checks. No database tests were performed. The AI Usage Log is a separate deliverable.
+
+Week 14 Lesson 2 - Task 2: Break It, Then Fix It Properly Core
+
+Defect: Missing access control.
+
+Attack input: GET /week14/lesson2/vague.php?page=1 without a login or session cookie.
+
+Wrong result: HTTP 200 returned all three synthetic students (Beluga, Beerwar and Agaw) and their emails.
+
+
+Fixed result: HTTP 403 - Access denied. Please log in. No student records returned.
+
+My Explanation:
+
+The session check blocks users who are not logged in. It returns HTTP 403, and exit stops the code before the database query preventing unauthorized access to student records.
