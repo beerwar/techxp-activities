@@ -33,7 +33,7 @@ Other differences:
 
 The main security defect is missing access control in the vague version. Both versions use bound parameters, so I did not find an obvious SQL injection issue.
 
-Both outputs came from separate ChatGPT temporary chats and passed PHP syntax checks. No database tests were performed. The AI Usage Log is a separate deliverable.
+Both files passed PHP syntax checks. No database tests were performed for Task 1.
 
 Week 14 Lesson 2 - Task 2: Break It, Then Fix It Properly Core
 
@@ -46,6 +46,22 @@ Wrong result: HTTP 200 returned all three synthetic students (Beluga, Beerwar an
 
 Fixed result: HTTP 403 - Access denied. Please log in. No student records returned.
 
-My Explanation:
+Explanation:
 
 The session check blocks users who are not logged in. It returns HTTP 403, and exit stops the code before the database query preventing unauthorized access to student records.
+
+
+Week 14 Lesson 2 - Task 3: Hunt a Hallucination Challenge
+
+| Name | Official documentation | Result |
+|---|---|---|
+| `PDO` | [Class](https://www.php.net/manual/en/class.pdo.php) | Exists |
+| `PDO::query()` | [Method](https://www.php.net/manual/en/pdo.query.php) | Exists |
+| `PDOStatement::fetchAll()` | [Method](https://www.php.net/manual/en/pdostatement.fetchall.php) | Exists |
+| `PDO::FETCH_GROUP` | [Fetch mode](https://www.php.net/manual/en/pdo.constants.fetch-modes.php#pdo.constants.fetch-group) | Exists |
+| `PDO::FETCH_COLUMN` | [Fetch mode](https://www.php.net/manual/en/pdo.constants.fetch-modes.php#pdo.constants.fetch-column) | Exists |
+| `print_r()` | [Function](https://www.php.net/manual/en/function.print-r.php) | Exists |
+
+No hallucinations found. All six names exist, and both fetch modes can be used together. `getStudentsByYearLevel()` is a custom function.
+
+The error was a missing `$pdo` connection. Added a connection and temporary sample data. The test returned HTTP 200.
