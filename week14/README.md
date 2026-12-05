@@ -10,3 +10,27 @@ Canvas faults
 Recommendation
 
 I would use SVG for a dashboard with twelve bars. Each bar can change colour on hover and report its value when clicked. With only twelve bars, keeping a separate element for each one is manageable. I would use Canvas for a live visualiser with ten thousand points. It can redraw the points on one surface each frame, and I would only need individual elements if users had to interact with each point.
+
+Week 14 Lesson 2 - Task 1: The Same Request, Twice Core
+
+| Card 6 check | vague.php | specific.php |
+|---|---|---|
+| SQL | Prepared LIMIT and OFFSET | Both queries prepared |
+| Output escaping | Uses htmlspecialchars() | Returns data; caller must escape |
+| Passwords | N/A | N/A |
+| Access checks | No guard | Checks authorization |
+| Error leakage | No error handling | Requires exception mode |
+| Uploads | N/A | N/A |
+| CORS | N/A | N/A |
+| Secrets | Uses root with an empty password | Uses existing PDO |
+| Data minimisation | Includes email | Only needed columns |
+
+Other differences:
+
+- Vague: assumes the school database and name column, outputs HTML, and uses 10 rows per page.
+
+- Specific: uses the correct full_name and year_level columns, strict types, a reusable function, page sizes of 1-50, and pagination metadata.
+
+The main security defect is missing access control in the vague version. Both versions use bound parameters, so I did not find an obvious SQL injection issue.
+
+Both outputs came from separate ChatGPT temporary chats and passed PHP syntax checks. No database tests were performed. The AI Usage Log is a separate deliverable.
