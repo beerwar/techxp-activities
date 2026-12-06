@@ -1,0 +1,36 @@
+{
+  "withoutRegeneration": {
+    "mode": "unchanged",
+    "beforeFingerprint": "fb950bedc21e",
+    "afterFingerprint": "fb950bedc21e",
+    "idChanged": false,
+    "oldSessionFileExists": true,
+    "currentSessionFileExists": true
+  },
+  "withRegeneration": {
+    "mode": "regenerate",
+    "beforeFingerprint": "e4e19913c5c8",
+    "afterFingerprint": "44384c74821f",
+    "idChanged": true,
+    "oldSessionFileExists": false,
+    "currentSessionFileExists": true
+  },
+  "cookieFlagTests": {
+    "unprotected": {
+      "httpOnlyHeader": false,
+      "javaScriptCanReadInertMarker": true
+    },
+    "protected": {
+      "httpOnlyHeader": true,
+      "javaScriptCanReadInertMarker": false
+    },
+    "bearerModel": {
+      "description": "In-memory illustration only; no session cookie transferred.",
+      "sameTokenSameRecord": true
+    },
+    "temporaryFixtureRemoved": true
+  },
+  "temporaryFixtureRemoved": true,
+  "initialBrowserAttempt": "Exception calling \"ReadAllText\" with \"1\" argument(s): \"The process cannot access the file 'C:\\Users\\karim\\AppData\\Local\\Temp\\week16-session-fixture-3c3d73b40e22485db3bcc88e5d7165b7\\unprotected.html' because it is being used by another process.\"",
+  "scope": "Isolated PHP CLI session comparison and Edge browser test of an inert cookie. No real user session or account was copied."
+}

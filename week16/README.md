@@ -43,3 +43,31 @@ Both accounts only saw their own notes in the list. Returning 404 instead of 403
 [Before and after HTTP fixture](lesson1/images/ownership-http-fixture.txt) / [Two-account test results](lesson1/images/ownership-test-results.txt)
 
 The tests ran under XAMPP using two separate HTTP sessions. Both test accounts and their notes were removed afterward.
+
+Week 16 Lesson 1 - Task 3
+
+(a) Session fixation
+
+I tested session regeneration in an isolated PHP fixture using temporary session storage.
+
+| Test | Before | After | Result |
+|---|---|---|---|
+| Without regeneration | fb950bedc21e | fb950bedc21e | Same ID |
+| With regeneration | e4e19913c5c8 | 44384c74821f | New ID; old session file removed |
+
+The values are fingerprints of the session IDs, not the actual cookie values. Without regeneration, a session ID known before login could remain valid after authentication. Calling `session_regenerate_id(true)` after password verification and before storing the user details prevents that old ID from becoming an authenticated session. My actual login already uses this protection.
+
+(b) Session hijacking and HttpOnly
+
+I tested a harmless cookie in Edge with HttpOnly disabled and enabled.
+
+| Test | JavaScript can read the cookie |
+|---|---|
+| Without HttpOnly | Yes |
+| With HttpOnly | No |
+
+HttpOnly prevents JavaScript from reading the session cookie, but it does not invalidate a session ID that someone already obtained. The server normally treats a valid session ID as proof of the existing session, even if a different browser presents it. HttpOnly also does not stop scripts from making authenticated requests or replace HTTPS and CSRF protection.
+
+[Session test results](lesson1/images/session-fixture-results.txt) / [Without HttpOnly](lesson1/images/httponly-unprotected.jpg) / [With HttpOnly](lesson1/images/httponly-protected.jpg)
+
+The first experiment used an isolated PHP fixture, and the second used an inert cookie. I did not disable protection in the actual login or transfer an authenticated cookie between browsers, so the complete two-browser hijacking experiment remains unverified. Temporary fixtures were removed, and the original protections stayed enabled.
