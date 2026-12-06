@@ -7,6 +7,8 @@ $name = "";
 $email = "";
 $body = "";
 $category = "";
+$attachment = null;
+$uploadDir = dirname($_SERVER["DOCUMENT_ROOT"]) . "/private-uploads/week15";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $name = trim(is_string($_POST["name"] ?? null) ? $_POST["name"] : "");
@@ -30,16 +32,62 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Choose a valid category.";
     }
 
+    $file = $_FILES["attachment"] ?? null;
+    $uploadError = $file["error"] ?? null;
+    $extension = null;
+
+    if ($file !== null && $uploadError !== UPLOAD_ERR_NO_FILE) {
+        if ($uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE) {
+            $errors[] = "The image must be 2 MB or smaller.";
+        } elseif ($uploadError !== UPLOAD_ERR_OK
+            || !is_string($file["tmp_name"] ?? null)
+            || !is_uploaded_file($file["tmp_name"])
+            || ($size = filesize($file["tmp_name"])) === false) {
+            $errors[] = "Upload failed. Choose an image up to 2 MB.";
+        } elseif ($size > 2 * 1024 * 1024) {
+            $errors[] = "The image must be 2 MB or smaller.";
+        } elseif (!function_exists("finfo_open")) {
+            $errors[] = "Image uploads are unavailable right now.";
+        } else {
+            $types = ["image/jpeg" => "jpg", "image/png" => "png"];
+            $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mime = $fileInfo !== false ? finfo_file($fileInfo, $file["tmp_name"]) : false;
+            $extension = $types[$mime] ?? null;
+
+            if ($extension === null) {
+                $errors[] = "Only JPEG and PNG images are allowed.";
+            }
+        }
+    }
+
+    if (empty($errors) && $extension !== null) {
+        if (!is_dir($uploadDir)) {
+            @mkdir($uploadDir, 0700, true);
+        }
+
+        // Generate the stored filename on the server.
+        $attachment = bin2hex(random_bytes(16)) . "." . $extension;
+
+        if (!@move_uploaded_file($file["tmp_name"], $uploadDir . "/" . $attachment)) {
+            $attachment = null;
+            $errors[] = "Unable to save the uploaded image.";
+        }
+    }
+
     if (empty($errors)) {
         try {
             $stmt = $pdo->prepare(
-                "INSERT INTO week15_feedback (name, email, body, category) VALUES (?, ?, ?, ?)"
+                "INSERT INTO week15_feedback (name, email, body, category, attachment) VALUES (?, ?, ?, ?, ?)"
             );
-            $stmt->execute([$name, $email, $body, $category]);
+            $stmt->execute([$name, $email, $body, $category, $attachment]);
 
             header("Location: feedback.php?saved=1", true, 303);
             exit;
         } catch (PDOException $e) {
+            if ($attachment !== null) {
+                unlink($uploadDir . "/" . $attachment);
+            }
+
             error_log("Week 15 feedback could not be saved.");
             $errors[] = "Unable to save feedback. Please try again.";
         }
@@ -69,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </ul>
     <?php endif; ?>
 
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         <p>
             <label>Name
                 <input name="name" maxlength="60" required
@@ -101,6 +149,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p>
             <label>Message
                 <textarea name="body" maxlength="1000" required><?= htmlspecialchars($body, ENT_QUOTES, "UTF-8") ?></textarea>
+            </label>
+        </p>
+
+        <p>
+            <label>Attachment (optional, JPEG or PNG, up to 2 MB)
+                <input type="file" name="attachment" accept="image/jpeg,image/png">
             </label>
         </p>
 
