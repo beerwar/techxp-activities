@@ -1,4 +1,19 @@
 <?php
+session_name("WST1516SESSID");
+session_set_cookie_params([
+    "httponly" => true,
+    "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
+    "samesite" => "Lax",
+    "path" => "/week15-16/"
+]);
+ini_set("session.use_strict_mode", "1");
+session_start();
+header("Cache-Control: no-store");
+
+if (!isset($_SESSION["csrf"])) {
+    $_SESSION["csrf"] = bin2hex(random_bytes(32));
+}
+
 require __DIR__ . "/db.php";
 
 $name = "";
@@ -6,6 +21,13 @@ $email = "";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $token = $_POST["csrf"] ?? "";
+
+    if (!is_string($token) || !hash_equals($_SESSION["csrf"], $token)) {
+        http_response_code(403);
+        exit("Invalid request.");
+    }
+
     $name = trim(is_string($_POST["name"] ?? null) ? $_POST["name"] : "");
     $email = trim(is_string($_POST["email"] ?? null) ? $_POST["email"] : "");
     $password = is_string($_POST["password"] ?? null) ? $_POST["password"] : "";
@@ -47,6 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="post">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION["csrf"], ENT_QUOTES, "UTF-8") ?>">
         <p>
             <label>Name
                 <input name="name" maxlength="60" required
