@@ -1,0 +1,48 @@
+{
+  "Registration stored password hash": true,
+  "HttpOnly cookie": true,
+  "SameSite Lax": true,
+  "cookie": {
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "secure": false,
+    "path": "/week16/",
+    "session": true
+  },
+  "Cookie unavailable to JavaScript": true,
+  "Generic failure message": true,
+  "Wrong password and unknown email byte-identical": true,
+  "failureTimingsMs": [
+    172,
+    145,
+    1441,
+    1119
+  ],
+  "Persistent account failure counter reached three": true,
+  "Third wrong attempt delayed": true,
+  "Session ID regenerated at login": true,
+  "sessionFingerprints": {
+    "beforeLogin": "eecc2023081c",
+    "afterLogin": "ecc19526848a",
+    "afterLogout": "afb7697d7f1e"
+  },
+  "Authenticated dashboard visible": true,
+  "dashboardCacheControl": "no-store, private, max-age=0",
+  "Dashboard no-store": true,
+  "Successful login clears account counter": true,
+  "Old cookie replaced or removed": true,
+  "Logout expired session cookie": true,
+  "logoutSetCookie": [
+    {
+      "status": 303,
+      "header": "week16_session=[redacted]; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/week16/; HttpOnly; SameSite=Lax"
+    }
+  ],
+  "Back navigation returns to login": true,
+  "Unauthenticated dashboard redirects to login": true,
+  "consoleErrors": [],
+  "cleanup": {
+    "testUsersDeleted": 1,
+    "testCountersDeleted": 2
+  }
+}
