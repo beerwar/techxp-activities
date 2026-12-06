@@ -19,3 +19,20 @@ My comment was saved in the database with its original HTML tags and quotes. Wit
 [Rendered page](lesson2/images/comments-literal-text.jpg) | [View Source](lesson2/images/comments-view-source.jpg)
 
 Stored XSS is more dangerous because the unsafe comment stays in the database and can affect anyone who opens the page. Reflected XSS only affects the response to a request containing the unsafe input.
+
+Week 15 Lesson 2 - Task 2
+
+I tested all four Card 7 inputs on localhost and checked the results in Edge and View Source.
+
+| Destination | Correct escape | View Source evidence |
+|---|---|---|
+| Paragraph | `htmlspecialchars()` | The HTML tags became `&lt;b&gt;bold&lt;/b&gt;` and appeared as plain text. [Source](lesson2/images/destinations-card7-paragraph-source.jpg) |
+| Quoted attribute | `htmlspecialchars()` with `ENT_QUOTES` | The quotes and tags were escaped, and the original input stayed inside the field. [Source](lesson2/images/destinations-card7-attribute-source.jpg) |
+| href | HTTP and HTTPS allow-list and `htmlspecialchars()` | The unsafe URL did not create a link. The valid link had `&amp;` in the source and both query parameters worked. [Blocked source](lesson2/images/destinations-card7-href-source.jpg) / [Valid source](lesson2/images/destinations-link-source.jpg) / [Followed link](lesson2/images/destinations-link-followed.jpg) |
+| JavaScript string | `json_encode()` with HTML-safe flags | The apostrophe and ampersand became `\u0027` and `\u0026`, but O'Brien & Sons still appeared exactly as entered. [Source](lesson2/images/destinations-card7-script-source.jpg) |
+
+[Rendered text](lesson2/images/destinations-text-rendered.jpg) / [Rendered link](lesson2/images/destinations-link-rendered.jpg)
+
+`htmlspecialchars()` alone is not enough for the href and JavaScript string. The href needs URL validation to block unsafe schemes, while JavaScript needs JSON encoding to keep the original input as a string.
+
+All four tests passed after the fixes. The before-fix demonstrations remain unverified.
