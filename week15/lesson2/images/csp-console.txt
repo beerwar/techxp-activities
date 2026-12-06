@@ -1,0 +1,95 @@
+{
+  "before": {
+    "lesson1/search.php": [],
+    "lesson1/feedback.php": [],
+    "lesson2/comments.php": [
+      {
+        "source": "security",
+        "level": "error",
+        "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-MlwpYKJGoR9u3YBnFZ3HDiQf+tTsv/oMsKvzsPkIvdk='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "url": "http://127.0.0.1:8765/week15/lesson2/comments.php",
+        "lineNumber": 7
+      }
+    ],
+    "lesson2/destinations.php": [
+      {
+        "source": "security",
+        "level": "error",
+        "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-2fVu1hLRozD6NrlbFKKO/r+RmJSmMq7S1IfPjWPekOw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "url": "http://127.0.0.1:8765/week15/lesson2/destinations.php?value=O%27Brien%20%26%20Sons",
+        "lineNumber": 30
+      }
+    ]
+  },
+  "after": {
+    "lesson1/search.php": [],
+    "lesson1/feedback.php": [],
+    "lesson2/comments.php": [],
+    "lesson2/destinations.php": []
+  },
+  "headers": {
+    "lesson1/search.php": {
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    },
+    "lesson1/feedback.php": {
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    },
+    "lesson2/comments.php": {
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    },
+    "lesson2/destinations.php": {
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    }
+  },
+  "tests": {
+    "blockedInlineResult": "",
+    "O'Brien & Sons": {
+      "pass": true,
+      "actual": {
+        "paragraph": "O'Brien & Sons",
+        "attribute": "O'Brien & Sons",
+        "script": "O'Brien & Sons",
+        "link": null
+      },
+      "errors": []
+    },
+    "<b>bold</b>": {
+      "pass": true,
+      "actual": {
+        "paragraph": "<b>bold</b>",
+        "attribute": "<b>bold</b>",
+        "script": "<b>bold</b>",
+        "link": null
+      },
+      "errors": []
+    },
+    "ftp://localhost/file": {
+      "pass": true,
+      "actual": {
+        "paragraph": "ftp://localhost/file",
+        "attribute": "ftp://localhost/file",
+        "script": "ftp://localhost/file",
+        "link": null
+      },
+      "errors": []
+    },
+    "http://127.0.0.1:8765/week15/lesson2/destinations.php?one=1&two=2": {
+      "pass": true,
+      "actual": {
+        "paragraph": "http://127.0.0.1:8765/week15/lesson2/destinations.php?one=1&two=2",
+        "attribute": "http://127.0.0.1:8765/week15/lesson2/destinations.php?one=1&two=2",
+        "script": "http://127.0.0.1:8765/week15/lesson2/destinations.php?one=1&two=2",
+        "link": "http://127.0.0.1:8765/week15/lesson2/destinations.php?one=1&two=2"
+      },
+      "errors": []
+    },
+    "commentsStyle": {
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "anywhere"
+    }
+  }
+}

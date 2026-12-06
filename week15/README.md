@@ -36,3 +36,18 @@ I tested all four Card 7 inputs on localhost and checked the results in Edge and
 `htmlspecialchars()` alone is not enough for the href and JavaScript string. The href needs URL validation to block unsafe schemes, while JavaScript needs JSON encoding to keep the original input as a string.
 
 All four tests passed after the fixes. The before-fix demonstrations remain unverified.
+
+Week 15 Lesson 2 - Task 3
+
+I added a CSP header to all four Week 15 pages without allowing inline scripts or styles. I checked the console in Edge before and after the fixes.
+
+| Console violation | What broke | Fix |
+|---|---|---|
+| Executing inline script violates `script-src 'self'`. | The JavaScript result in destinations.php was blank. | Moved the script to `assets/destinations.js` and passed the encoded value through a data attribute. |
+| Applying inline style violates `style-src 'self'`. | The comment formatting stylesheet was blocked. | Moved the CSS to `assets/comments.css`. |
+
+[Before](lesson2/images/csp-before.jpg) / [After](lesson2/images/csp-after.jpg) / [Console results](lesson2/images/csp-console.txt)
+
+After the fixes, all four pages returned HTTP 200 with the CSP header and no console errors. The comment styles worked again, and the JavaScript displayed O'Brien & Sons exactly as entered. I also checked the HTML tags, blocked FTP URL, and valid HTTP link.
+
+CSP is a safety net because it blocks unauthorized scripts if escaping fails, but it does not fix the vulnerable code itself.

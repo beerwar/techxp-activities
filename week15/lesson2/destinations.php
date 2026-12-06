@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . "/../includes/csp.php";
 $value = is_string($_GET["value"] ?? null) ? $_GET["value"] : "";
 
 function e(string $text): string
@@ -47,11 +48,8 @@ if (is_string($scheme)
     <?php endif; ?>
 
     <h2>JavaScript String</h2>
-    <p id="script-value"></p>
+    <p id="script-value" data-value="<?= e(json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE)) ?>"></p>
 
-    <script>
-        const value = <?= json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
-        document.getElementById("script-value").textContent = value;
-    </script>
+    <script src="assets/destinations.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . "/../includes/csp.php";
 require __DIR__ . "/../../week10/db.php";
 
 $categories = ["General", "Suggestion", "Concern"];

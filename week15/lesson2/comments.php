@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . "/../includes/csp.php";
 require __DIR__ . "/../../week10/db.php";
 
 function e(string $text): string
@@ -17,9 +18,7 @@ $comments = $pdo->query(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 15 - Feedback Comments</title>
-    <style>
-        .comment-body { white-space: pre-wrap; overflow-wrap: anywhere; }
-    </style>
+    <link rel="stylesheet" href="assets/comments.css">
 </head>
 <body>
     <main>
