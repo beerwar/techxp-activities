@@ -1,0 +1,32 @@
+<?php
+require __DIR__ . "/auth.php";
+require __DIR__ . "/../../week10/db.php";
+
+$id = filter_var($_GET["id"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+$note = false;
+
+if ($id !== false) {
+    $stmt = $pdo->prepare("SELECT title, body FROM week16_notes WHERE id = ? AND user_id = ?");
+    $stmt->execute([$id, $_SESSION["user_id"]]);
+    $note = $stmt->fetch();
+}
+
+if (!$note) {
+    http_response_code(404);
+    exit("Note not found.");
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 16 - Note</title>
+    <script src="assets/dashboard.js" defer></script>
+</head>
+<body>
+    <h1><?= e($note["title"]) ?></h1>
+    <p><?= e($note["body"]) ?></p>
+    <p><a href="notes.php">My notes</a></p>
+</body>
+</html>

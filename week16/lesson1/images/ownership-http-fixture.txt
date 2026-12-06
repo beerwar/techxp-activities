@@ -1,0 +1,25 @@
+{
+    "scope":  "Temporary loopback-only PHP fixture, fixed synthetic requester 101, two constant synthetic rows. No real records or session credentials.",
+    "beforeOwn":  {
+                      "status":  200,
+                      "body":  "Synthetic note A"
+                  },
+    "beforeOther":  {
+                        "status":  200,
+                        "body":  "Synthetic note B"
+                    },
+    "afterOwn":  {
+                     "status":  200,
+                     "body":  "Synthetic note A"
+                 },
+    "afterOther":  {
+                       "status":  404,
+                       "body":  "Note not found."
+                   },
+    "afterMissing":  {
+                         "status":  404,
+                         "body":  "Note not found."
+                     },
+    "passed":  true,
+    "temporaryFixtureRemoved":  true
+}

@@ -1,0 +1,34 @@
+{
+    "beforeQueryFixture":  {
+                               "fixtureRequestedId":  2,
+                               "fixtureRequester":  101,
+                               "idOnlyReturnedOwner":  102,
+                               "idOnlyOwnerMismatch":  true,
+                               "scopedLookupReturnedNoRow":  true
+                           },
+    "ID-only fixture query returned a different owner":  true,
+    "Owner-scoped fixture query returned no row":  true,
+    "syntheticNoteIds":  {
+                             "A":  1,
+                             "B":  2
+                         },
+    "Two separately registered accounts and notes":  true,
+    "A can open own note":  true,
+    "B can open own note":  true,
+    "A list contains only own synthetic note":  true,
+    "B list contains only own synthetic note":  true,
+    "httpStatuses":  {
+                         "BOwn":  200,
+                         "Invalid":  404,
+                         "BOther":  404,
+                         "AOther":  404,
+                         "AOwn":  200
+                     },
+    "A denied access to B synthetic note":  true,
+    "B denied access to A synthetic note":  true,
+    "Denied and invalid ID responses match":  true,
+    "Unauthenticated visitor redirected to login":  true,
+    "cleanup":  {
+                    "testAccountsRemoved":  2
+                }
+}
