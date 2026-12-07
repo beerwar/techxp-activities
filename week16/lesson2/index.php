@@ -38,5 +38,7 @@ $notes = $stmt->fetchAll();
             </li>
         <?php endforeach; ?>
     </ul>
+
+    <p>Total notes: <?= count($notes) ?></p>
 </body>
 </html>
