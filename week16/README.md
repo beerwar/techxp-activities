@@ -114,3 +114,35 @@ HSTS is sent only over HTTPS. I used the local certificate without checking its 
 I tested registration, login, adding, viewing and deleting notes, and logout in Edge. Everything worked without console errors or `unsafe-inline`.
 
 [Working delete note page](lesson2/images/headers-deleted.jpg)
+
+Week 16 Lesson 2 - Task 3
+
+I reviewed my Week 16 notes and authentication app, including the Week 10 database connection it uses. I used the [OWASP Top 10:2021](https://top10.owasp.org/en/) categories from the lesson, although the [2025 edition](https://top10.owasp.org/2025/) is now available.
+
+| Category | Status | My findings |
+|---|---|---|
+| A01 - Broken Access Control | Covered | I check the logged-in user and note ownership before viewing or deleting records, and use CSRF tokens. |
+| A02 - Cryptographic Failures | Finding | Passwords are hashed, but localhost still accepts HTTP and disables Secure for HTTP sessions (`lesson1/session.php:6-14`). |
+| A03 - Injection | Covered | I use prepared statements and escape displayed user input. |
+| A04 - Insecure Design | Finding | I validate note length but have no limit on how many notes a user can create (`lesson1/notes.php:16-20`). |
+| A05 - Security Misconfiguration | Finding | The security headers are enabled, but the shared config is still within the web root (`../week10/db.php:2`). |
+| A06 - Vulnerable and Outdated Components | Finding | No third-party files are shipped in Week 16. My local stack uses PHP 8.3.30, Apache 2.4.58, MariaDB 10.4.32 and OpenSSL 3.1.3, which need security updates (see advisory checks below; `../week10/db.php:5-12`, `lesson2/headers.php:9-10`). |
+| A07 - Identification and Authentication Failures | Covered | I use password hashing, generic login errors, failed-attempt delays, session regeneration and secure logout. |
+| A08 - Software and Data Integrity Failures | Not applicable | My app does not download updates, external scripts or deserialize untrusted objects. |
+| A09 - Security Logging and Monitoring Failures | Finding | I count failed attempts but do not log successful logins or CSRF rejections as security events (`lesson1/login.php:39-46`, `lesson2/delete-note.php:10-12`). |
+| A10 - Server-Side Request Forgery | Not applicable | My app does not fetch URLs supplied by users. |
+
+Dependency check (December 7, 2026): I found no Bootstrap, CDN scripts, Composer packages or other third-party files in this app. The only JavaScript file is my local `dashboard.js`. I checked the installed server components separately:
+
+| Component | Installed version | Public advisory check |
+|---|---|---|
+| PHP | 8.3.30 | [PHP 8.3.31 security release](https://www.php.net/releases/8_3_31.php) and [PHP security advisories](https://github.com/php/php-src/security/advisories) show newer security fixes. |
+| Apache HTTP Server | 2.4.58 | [NVD CVE-2024-24795](https://nvd.nist.gov/vuln/detail/cve-2024-24795) lists this version as affected. |
+| MariaDB | 10.4.32 | [MariaDB CVE list](https://mariadb.com/docs/server/security/cve) and [maintenance status](https://mariadb.org/still-on-mariadb-10-6-why-your-next-upgrade-is-a-security-decision/) checked; 10.4 is unsupported. |
+| OpenSSL (Apache) | 3.1.3 | [OpenSSL advisories](https://openssl-library.org/news/vulnerabilities-3.1/) list security fixes after this version. |
+
+Secrets audit:
+
+- Above document root? No. I reuse `week10/config.php`, and the Week 10 folder is linked inside XAMPP's htdocs. The file needs to be moved outside the web root.
+- In .gitignore? Yes. `git check-ignore -v week10/config.php` confirmed the rule on line 2 of the root .gitignore.
+- Ever committed? No matching config.php commit was found in the available Git history using `git log --all --full-history` for the config.php paths. The example config is tracked instead.
