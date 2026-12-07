@@ -90,3 +90,27 @@ HttpOnly does not stop CSRF because the browser still sends the cookie with the 
 [Before](lesson2/images/csrf-before.jpg) / [After](lesson2/images/csrf-after.jpg)
 
 I used the same form from a second localhost port against a disposable PHP fixture for the before-and-after browser comparison. The actual app stayed protected and was tested separately with two temporary accounts in XAMPP. The fixture, test accounts, and notes were removed after testing.
+
+Week 16 Lesson 2 - Task 2
+
+I added the security headers in `lesson2/headers.php` and included it in the shared session file. I verified all eight application endpoints using `curl -I`.
+
+Local HTTPS response from `curl -k -I https://localhost/week16/lesson1/login.php`:
+
+```text
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+HSTS is sent only over HTTPS. I used the local certificate without checking its trust.
+
+| Console violation | What I changed |
+|---|---|
+| None | The pages already used external JavaScript, so nothing broke and no scripts needed moving. |
+
+I tested registration, login, adding, viewing and deleting notes, and logout in Edge. Everything worked without console errors or `unsafe-inline`.
+
+[Working delete note page](lesson2/images/headers-deleted.jpg)

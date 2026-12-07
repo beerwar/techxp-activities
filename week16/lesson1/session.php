@@ -15,6 +15,7 @@ session_set_cookie_params([
 ]);
 
 session_start();
+require_once __DIR__ . "/../lesson2/headers.php";
 header("Cache-Control: no-store, private, max-age=0");
 header("Pragma: no-cache");
 
