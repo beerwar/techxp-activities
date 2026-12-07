@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . "/auth.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
-$stmt = $pdo->prepare("SELECT id, title FROM week16_notes WHERE user_id = ? ORDER BY id DESC");
+$stmt = $pdo->prepare("SELECT id, title FROM $notesTable WHERE user_id = ? ORDER BY id DESC");
 $stmt->execute([$_SESSION["user_id"]]);
 $notes = $stmt->fetchAll();
 ?>

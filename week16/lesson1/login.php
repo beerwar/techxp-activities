@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/session.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 require __DIR__ . "/attempts.php";
 
 $error = "";
@@ -14,15 +14,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(400);
         $error = "Please reload the form and try again.";
     } else {
-        $stmt = $pdo->prepare("SELECT id, name, email, password_hash FROM users WHERE email = ?");
+        $stmt = $pdo->prepare("SELECT id, name, email, password_hash FROM $usersTable WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
         // Run password_verify even when no account exists.
         $dummy = '$2y$10$fFhfR6T81bygF8CgFujksOrr.5NITf9SxnwTWEAYPZBs9Cw89sMa2';
         $account = $user ? strtolower($user["email"]) : $email;
-        $delayed = recentFailures($pdo, "account", $account) >= 3
-            || recentFailures($pdo, "ip", $ip) >= 3;
+        $delayed = recentFailures($pdo, $attemptsTable, "account", $account) >= 3
+            || recentFailures($pdo, $attemptsTable, "ip", $ip) >= 3;
 
         if ($delayed) {
             sleep(1);
@@ -38,13 +38,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION = [];
             $_SESSION["user_id"] = (int)$user["id"];
             $_SESSION["user_name"] = $user["name"];
-            clearAccountFailures($pdo, $account);
+            clearAccountFailures($pdo, $attemptsTable, $account);
             header("Location: dashboard.php", true, 303);
             exit;
         }
 
-        $accountFailures = countFailure($pdo, "account", $account);
-        $ipFailures = countFailure($pdo, "ip", $ip);
+        $accountFailures = countFailure($pdo, $attemptsTable, "account", $account);
+        $ipFailures = countFailure($pdo, $attemptsTable, "ip", $ip);
         if (!$delayed && ($accountFailures >= 3 || $ipFailures >= 3)) {
             sleep(1);
         }

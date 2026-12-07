@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/session.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 $name = "";
 $email = "";
@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         try {
-            $stmt = $pdo->prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO $usersTable (name, email, password_hash) VALUES (?, ?, ?)");
             $stmt->execute([$name, $email, $hash]);
         } catch (PDOException $ex) {
             if (($ex->errorInfo[1] ?? null) !== 1062) {

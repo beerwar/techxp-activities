@@ -19,9 +19,9 @@ if ($id === false) {
     exit("Invalid note.");
 }
 
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
-$stmt = $pdo->prepare("DELETE FROM week16_notes WHERE id = ? AND user_id = ?");
+$stmt = $pdo->prepare("DELETE FROM $notesTable WHERE id = ? AND user_id = ?");
 $stmt->execute([$id, $_SESSION["user_id"]]);
 
 if ($stmt->rowCount() === 0) {

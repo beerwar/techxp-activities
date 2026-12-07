@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/auth.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 $error = "";
 $title = "";
@@ -16,14 +16,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif ($title === "" || mb_strlen($title) > 120 || $body === "" || mb_strlen($body) > 1000) {
         $error = "Enter a title and a note of up to 1000 characters.";
     } else {
-        $stmt = $pdo->prepare("INSERT INTO week16_notes (user_id, title, body) VALUES (?, ?, ?)");
+        $stmt = $pdo->prepare("INSERT INTO $notesTable (user_id, title, body) VALUES (?, ?, ?)");
         $stmt->execute([$_SESSION["user_id"], $title, $body]);
         header("Location: notes.php", true, 303);
         exit;
     }
 }
 
-$stmt = $pdo->prepare("SELECT id, title FROM week16_notes WHERE user_id = ? ORDER BY id DESC");
+$stmt = $pdo->prepare("SELECT id, title FROM $notesTable WHERE user_id = ? ORDER BY id DESC");
 $stmt->execute([$_SESSION["user_id"]]);
 $notes = $stmt->fetchAll();
 ?>

@@ -1,12 +1,12 @@
 <?php
 require __DIR__ . "/auth.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 $id = filter_var($_GET["id"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 $note = false;
 
 if ($id !== false) {
-    $stmt = $pdo->prepare("SELECT title, body FROM week16_notes WHERE id = ? AND user_id = ?");
+    $stmt = $pdo->prepare("SELECT title, body FROM $notesTable WHERE id = ? AND user_id = ?");
     $stmt->execute([$id, $_SESSION["user_id"]]);
     $note = $stmt->fetch();
 }
