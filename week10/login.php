@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Login</title>
 </head>
 <body>
-    <h1>Account Login</h1>
+    <h1>Student Account Login</h1>
 
     <?php if ($error !== ""): ?>
         <p><?= htmlspecialchars($error) ?></p>
