@@ -13,6 +13,7 @@ require __DIR__ . "/auth.php";
     <h1>Dashboard</h1>
     <p>Welcome, <?= e($_SESSION["user_name"]) ?>.</p>
     <p><a href="notes.php">My notes</a></p>
+    <p><a href="../lesson2/index.php">Manage notes</a></p>
     <form method="post" action="logout.php">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
         <button type="submit">Logout</button>

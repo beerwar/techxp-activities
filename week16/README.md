@@ -71,3 +71,22 @@ HttpOnly prevents JavaScript from reading the session cookie, but it does not in
 [Session test results](lesson1/images/session-fixture-results.txt) / [Without HttpOnly](lesson1/images/httponly-unprotected.jpg) / [With HttpOnly](lesson1/images/httponly-protected.jpg)
 
 The first experiment used an isolated PHP fixture, and the second used an inert cookie. I did not disable protection in the actual login or transfer an authenticated cookie between browsers, so the complete two-browser hijacking experiment remains unverified. Temporary fixtures were removed, and the original protections stayed enabled.
+
+Week 16 Lesson 2 - Task 1
+
+I added a Delete Note action using a POST form with a CSRF token from `random_bytes(32)`. The handler checks the token with `hash_equals()` before deleting anything and checks that the note belongs to the logged-in user.
+
+| Test | Result |
+|---|---|
+| Local test form before token protection | HTTP 200; synthetic note deleted |
+| Same form after token protection | HTTP 403; synthetic note still present |
+| Missing or incorrect token in the actual app | HTTP 403 |
+| Attempt to delete another user's note | HTTP 404 |
+| GET request | HTTP 405 |
+| Valid form for my own note | Note deleted successfully |
+
+HttpOnly does not stop CSRF because the browser still sends the cookie with the request. HTTPS encrypts the request but does not prove that the user intended it. Input validation does not stop CSRF because the submitted note ID can be valid.
+
+[Before](lesson2/images/csrf-before.jpg) / [After](lesson2/images/csrf-after.jpg)
+
+I used the same form from a second localhost port against a disposable PHP fixture for the before-and-after browser comparison. The actual app stayed protected and was tested separately with two temporary accounts in XAMPP. The fixture, test accounts, and notes were removed after testing.
