@@ -46,3 +46,9 @@ throw new RuntimeException("Week 17 deliberate debug failure");
 ```
 
 I traced the 500 to the PHP error log, restored the endpoint, and confirmed that the request returned 401 again. The original Week 12 files and database were not changed. The temporary lab and browser profile were removed.
+
+Week 17 Lesson 2 - Task 3
+
+I moved the registration validation into validRegistration() so it can be tested without the database or form. The first run passed 12 of 13 tests but accepted a password containing only spaces. I added a nonblank check without removing spaces from normal passphrases. After adding four more edge cases, all 17 tests passed using php tests.php.
+
+[Tests](tests.php) / [Release checklist](TESTS.md)

@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . "/session.php";
 require __DIR__ . "/../db.php";
+require __DIR__ . "/validation.php";
 
 $name = "";
 $email = "";
@@ -14,10 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!validToken()) {
         http_response_code(400);
         $error = "Please reload the form and try again.";
-    } elseif ($name === "" || mb_strlen($name) > 120 || strlen($email) > 120
-        || !filter_var($email, FILTER_VALIDATE_EMAIL)
-        || strlen($password) < 12 || strlen($password) > 72 || str_contains($password, "\0")) {
-        $error = "Enter a name, valid email and a password of 12 to 72 bytes.";
+    } elseif (!validRegistration($name, $email, $password)) {
+        $error = "Enter a name, valid email and a nonblank password of 12 to 72 bytes.";
     } else {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         try {
