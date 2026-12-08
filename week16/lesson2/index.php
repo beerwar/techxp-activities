@@ -11,7 +11,9 @@ $notes = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 16 - Manage Notes</title>
+    <title>Manage Saved Notes | Week 16 Private Notes</title>
+    <meta name="description" content="Review and delete notes saved in your own account.">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="<?= e(appUrl("lesson1/assets/favicon.svg")) ?>">
 </head>
 <body>

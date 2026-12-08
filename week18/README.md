@@ -73,3 +73,31 @@ I used Edge mobile emulation at 390 x 844, cache disabled, 1.6 Mbps download, 0.
 The original HTML body was 2,078 B and the final compressed body was 1,042 B, about 49.9% smaller. The fresh repeat run transferred 2,659 B including the favicon. The three following navigations transferred 1,832 B, 1,797 B and 1,795 B respectively, with no new favicon request. These are repeat measurements, not gains from code changes.
 
 The live dashboard.js matched the committed file and returned HTTP 200. All 17 registration unit tests passed. No new optimization was necessary on this app. The literal three-change exercise and separate Lighthouse after-runs were not performed; the measurements above verify the existing optimizations instead.
+
+Week 18 Lesson 2 - Task 3
+
+I added unique titles and descriptions to all six pages. Each page has one h1, and the private pages use noindex. Registration and login include canonical links and Open Graph tags with a preview image. The sitemap lists only the two public pages.
+
+The original robots.txt URL returned an HTML fallback rather than a robots file. I prepared the actual root robots.txt and sitemap.xml in week18/seo.
+
+I checked the queries in the notes application. There are no queries inside the note-rendering loops. EXPLAIN showed the notes list uses the existing user_id index, so another index was unnecessary. The registration GET had zero application SQL statements but opened one PDO connection. I moved the database connection into the validated POST branch on registration and login.
+
+| Registration GET | Before | After |
+|---|---:|---:|
+| Application SQL statements | 0 | 0 |
+| PDO connections | 1 | 0 |
+
+All 17 registration unit tests passed. The six pages each have one h1 and one meta description. I deployed the updated app, robots.txt and sitemap.xml. The public pages and preview image return HTTP 200, and the canonical URLs are correct. A fresh robots.txt request returns the new directives and sitemap URL, but the plain URL still returned the cached HTML fallback from Cloudflare. I left the provider-managed crawler rules unchanged. The live registration page transferred 2,892 B over the same simulated Slow 4G conditions, compared with 2,482 B before the SEO update. The 50 KB transfer budget passes. The final Lighthouse 13.5.0 mobile CLI audit used the same live URL and simulated Slow 4G (150 ms RTT, 1,638.4 Kbps, 4x CPU slowdown). I shared the registration URL with ?v=2 in Messenger on my phone. The preview displayed the Private Notes image, the page title and the domain. [Messenger preview](images/social-preview.jpg). The authenticated smoke retest remains pending.
+
+| Lighthouse metric | Before | After |
+|---|---:|---:|
+| Performance | 100 | 100 |
+| Accessibility | 97 | 97 |
+| Best Practices | 92 | 92 |
+| SEO | 82 | 92 |
+| LCP | 1.2 s | 1.2 s |
+| CLS | 0 | 0 |
+
+[Lighthouse after](images/lighthouse-after.png)
+
+The final report measured 2,851 B total byte weight. The meta description audit passed, but the cached robots.txt still reported 192 errors. Lighthouse also warned that the test CPU was slower than expected. The before report used Edge DevTools; the after report used the Lighthouse CLI with Edge. All budget thresholds passed.

@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/session.php";
-require __DIR__ . "/../db.php";
+require __DIR__ . "/seo.php";
 require __DIR__ . "/attempts.php";
 
 $error = "";
@@ -14,6 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(400);
         $error = "Please reload the form and try again.";
     } else {
+        require __DIR__ . "/../db.php";
         $stmt = $pdo->prepare("SELECT id, name, email, password_hash FROM $usersTable WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
@@ -58,7 +59,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 16 - Login</title>
+    <title>Log In to Your Account | Week 16 Private Notes</title>
+    <meta name="description" content="Log in to your private notes account to view your dashboard, write notes and manage the notes you have saved.">
+    <link rel="canonical" href="<?= e(publicPageUrl("lesson1/login.php")) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Log In to Your Account | Week 16 Private Notes">
+    <meta property="og:description" content="Log in to your private notes account to view your dashboard, write notes and manage the notes you have saved.">
+    <meta property="og:url" content="<?= e(publicPageUrl("lesson1/login.php")) ?>">
+    <meta property="og:image" content="<?= e(publicPageUrl("lesson1/assets/notes-preview.png")) ?>">
+    <meta property="og:image:alt" content="Private Notes - a student web application">
     <link rel="icon" type="image/svg+xml" href="<?= e(appUrl("lesson1/assets/favicon.svg")) ?>">
 </head>
 <body>

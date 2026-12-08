@@ -8,6 +8,7 @@ return [
         "pass" => "",
         "prefix" => "",
         "base_url" => "",
+        "site_origin" => "",
         "debug" => false
     ]
 ];

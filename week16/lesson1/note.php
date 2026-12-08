@@ -21,7 +21,9 @@ if (!$note) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 16 - Note</title>
+    <title>Read a Saved Note | Week 16 Private Notes</title>
+    <meta name="description" content="Read an individual note saved in your own account.">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="<?= e(appUrl("lesson1/assets/favicon.svg")) ?>">
     <script src="<?= e(appUrl("lesson1/assets/dashboard.js")) ?>" defer></script>
 </head>

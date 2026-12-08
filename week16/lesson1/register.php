@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/session.php";
-require __DIR__ . "/../db.php";
+require __DIR__ . "/seo.php";
 require __DIR__ . "/validation.php";
 
 $name = "";
@@ -18,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!validRegistration($name, $email, $password)) {
         $error = "Enter a name, valid email and a nonblank password of 12 to 72 bytes.";
     } else {
+        require __DIR__ . "/../db.php";
         $hash = password_hash($password, PASSWORD_DEFAULT);
         try {
             $stmt = $pdo->prepare("INSERT INTO $usersTable (name, email, password_hash) VALUES (?, ?, ?)");
@@ -42,7 +43,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 16 - Register</title>
+    <title>Create an Account | Week 16 Private Notes</title>
+    <meta name="description" content="Create an account to keep your notes in one place. Add, read and manage your own notes in this student web application.">
+    <link rel="canonical" href="<?= e(publicPageUrl("lesson1/register.php")) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Create an Account | Week 16 Private Notes">
+    <meta property="og:description" content="Create an account to keep your notes in one place. Add, read and manage your own notes in this student web application.">
+    <meta property="og:url" content="<?= e(publicPageUrl("lesson1/register.php")) ?>">
+    <meta property="og:image" content="<?= e(publicPageUrl("lesson1/assets/notes-preview.png")) ?>">
+    <meta property="og:image:alt" content="Private Notes - a student web application">
     <link rel="icon" type="image/svg+xml" href="<?= e(appUrl("lesson1/assets/favicon.svg")) ?>">
 </head>
 <body>

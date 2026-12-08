@@ -59,3 +59,9 @@ A vs B differences
 | HTTP | HTTPS with 301 redirect | Existing hosted certificate and redirect; Secure cookie enabled on HTTPS. |
 | PHP 8.3.30 / MariaDB 10.4.32 | PHP CLI 8.4.26 / MySQL 8.4.11-11 | Different installed versions. |
 | No registration console errors | One CSP violation | Cloudflare adds an inline script that the existing CSP blocks. The missing favicon caused a separate 404; the local SVG favicon fixed it on both tracks. I kept the CSP unchanged. |
+
+Performance budget
+
+- [x] Before each release, verify the live registration page transfers no more than 50 KB and achieves LCP of 2.5 seconds or less, CLS below 0.1 and Lighthouse Performance, Accessibility and SEO scores of at least 90 on mobile with Slow 4G and a cold cache. Latest audit: 2,851 B, LCP 1.2 s, CLS 0, scores 100/97/92 respectively.
+
+Latest SEO deployment: 1b0695e runtime files deployed to TechXP. Public registration and login, sitemap and preview image returned HTTP 200. The registration page transferred 2,892 bytes on Slow 4G with cache disabled. Transfer and Lighthouse budgets passed; the Messenger share preview displayed the correct title and image for register.php?v=2. The plain robots.txt URL retained a stale CDN response, but a fresh cache-miss request returned the corrected file.
