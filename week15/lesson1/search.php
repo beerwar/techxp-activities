@@ -1,12 +1,12 @@
 <?php
 require __DIR__ . "/../includes/csp.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 $q = $_GET["q"] ?? "";
 $q = is_string($q) ? trim($q) : "";
 
 $stmt = $pdo->prepare(
-    "SELECT full_name, year_level FROM students WHERE full_name = ? ORDER BY full_name"
+    "SELECT full_name, year_level FROM $studentsTable WHERE full_name = ? ORDER BY full_name"
 );
 $stmt->execute([$q]);
 $students = $stmt->fetchAll();

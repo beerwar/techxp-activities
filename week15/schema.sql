@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS `week15_feedback` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(60) NOT NULL,
+    `email` VARCHAR(254) NOT NULL,
+    `body` VARCHAR(1000) NOT NULL,
+    `category` VARCHAR(20) NOT NULL,
+    `attachment` VARCHAR(36) DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

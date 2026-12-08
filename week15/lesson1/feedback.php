@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/../includes/csp.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 $categories = ["General", "Suggestion", "Concern"];
 $errors = [];
@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($errors)) {
         try {
             $stmt = $pdo->prepare(
-                "INSERT INTO week15_feedback (name, email, body, category, attachment) VALUES (?, ?, ?, ?, ?)"
+                "INSERT INTO $feedbackTable (name, email, body, category, attachment) VALUES (?, ?, ?, ?, ?)"
             );
             $stmt->execute([$name, $email, $body, $category, $attachment]);
 

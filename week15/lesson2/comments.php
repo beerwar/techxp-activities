@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . "/../includes/csp.php";
-require __DIR__ . "/../../week10/db.php";
+require __DIR__ . "/../db.php";
 
 function e(string $text): string
 {
@@ -8,7 +8,7 @@ function e(string $text): string
 }
 
 $comments = $pdo->query(
-    "SELECT name, category, body FROM week15_feedback ORDER BY id DESC"
+    "SELECT name, category, body FROM $feedbackTable ORDER BY id DESC"
 )->fetchAll();
 ?>
 
