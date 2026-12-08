@@ -15,8 +15,8 @@ $notes = $stmt->fetchAll();
 </head>
 <body>
     <h1>Manage Notes</h1>
-    <p><a href="../lesson1/dashboard.php">Dashboard</a></p>
-    <p><a href="../lesson1/notes.php">Add a note</a></p>
+    <p><a href="<?= e(appUrl("lesson1/dashboard.php")) ?>">Dashboard</a></p>
+    <p><a href="<?= e(appUrl("lesson1/notes.php")) ?>">Add a note</a></p>
 
     <?php if (isset($_GET["deleted"])): ?>
         <p>Note deleted.</p>
@@ -29,8 +29,8 @@ $notes = $stmt->fetchAll();
     <ul>
         <?php foreach ($notes as $note): ?>
             <li>
-                <a href="../lesson1/note.php?id=<?= (int)$note["id"] ?>"><?= e($note["title"]) ?></a>
-                <form method="post" action="delete-note.php">
+                <a href="<?= e(appUrl("lesson1/note.php?id=" . (int)$note["id"])) ?>"><?= e($note["title"]) ?></a>
+                <form method="post" action="<?= e(appUrl("lesson2/delete-note.php")) ?>">
                     <input type="hidden" name="id" value="<?= (int)$note["id"] ?>">
                     <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                     <button type="submit">Delete note</button>

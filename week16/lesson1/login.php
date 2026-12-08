@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_id"] = (int)$user["id"];
             $_SESSION["user_name"] = $user["name"];
             clearAccountFailures($pdo, $attemptsTable, $account);
-            header("Location: dashboard.php", true, 303);
+            header("Location: " . appUrl("lesson1/dashboard.php"), true, 303);
             exit;
         }
 
@@ -68,12 +68,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if ($error !== ""): ?>
         <p><?= e($error) ?></p>
     <?php endif; ?>
-    <form method="post" action="login.php">
+    <form method="post" action="<?= e(appUrl("lesson1/login.php")) ?>">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
         <p><label>Email <input type="email" name="email" maxlength="120" autocomplete="username" required></label></p>
         <p><label>Password <input type="password" name="password" autocomplete="current-password" required></label></p>
         <button type="submit">Login</button>
     </form>
-    <p><a href="register.php">Register</a></p>
+    <p><a href="<?= e(appUrl("lesson1/register.php")) ?>">Register</a></p>
 </body>
 </html>

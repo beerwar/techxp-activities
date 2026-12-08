@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Use the same response for new and existing emails.
         if ($error === "") {
-            header("Location: login.php?registered=1", true, 303);
+            header("Location: " . appUrl("lesson1/login.php?registered=1"), true, 303);
             exit;
         }
     }
@@ -56,6 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p><label>Password <input type="password" name="password" minlength="12" maxlength="72" autocomplete="new-password" required></label></p>
         <button type="submit">Register</button>
     </form>
-    <p><a href="login.php">Login</a></p>
+    <p><a href="<?= e(appUrl("lesson1/login.php")) ?>">Login</a></p>
 </body>
 </html>

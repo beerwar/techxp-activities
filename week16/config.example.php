@@ -7,6 +7,7 @@ return [
         "user" => "",
         "pass" => "",
         "prefix" => "",
+        "base_url" => "",
         "debug" => false
     ]
 ];

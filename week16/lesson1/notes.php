@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
         $stmt = $pdo->prepare("INSERT INTO $notesTable (user_id, title, body) VALUES (?, ?, ?)");
         $stmt->execute([$_SESSION["user_id"], $title, $body]);
-        header("Location: notes.php", true, 303);
+        header("Location: " . appUrl("lesson1/notes.php"), true, 303);
         exit;
     }
 }
@@ -33,11 +33,11 @@ $notes = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 16 - My Notes</title>
-    <script src="assets/dashboard.js" defer></script>
+    <script src="<?= e(appUrl("lesson1/assets/dashboard.js")) ?>" defer></script>
 </head>
 <body>
     <h1>My Notes</h1>
-    <p><a href="dashboard.php">Dashboard</a></p>
+    <p><a href="<?= e(appUrl("lesson1/dashboard.php")) ?>">Dashboard</a></p>
 
     <?php if ($error !== ""): ?>
         <p><?= e($error) ?></p>
@@ -56,7 +56,7 @@ $notes = $stmt->fetchAll();
 
     <ul>
         <?php foreach ($notes as $note): ?>
-            <li><a href="note.php?id=<?= (int)$note["id"] ?>"><?= e($note["title"]) ?></a></li>
+            <li><a href="<?= e(appUrl("lesson1/note.php?id=" . (int)$note["id"])) ?>"><?= e($note["title"]) ?></a></li>
         <?php endforeach; ?>
     </ul>
 </body>

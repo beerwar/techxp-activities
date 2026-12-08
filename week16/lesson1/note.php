@@ -22,11 +22,11 @@ if (!$note) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 16 - Note</title>
-    <script src="assets/dashboard.js" defer></script>
+    <script src="<?= e(appUrl("lesson1/assets/dashboard.js")) ?>" defer></script>
 </head>
 <body>
     <h1><?= e($note["title"]) ?></h1>
     <p><?= e($note["body"]) ?></p>
-    <p><a href="notes.php">My notes</a></p>
+    <p><a href="<?= e(appUrl("lesson1/notes.php")) ?>">My notes</a></p>
 </body>
 </html>

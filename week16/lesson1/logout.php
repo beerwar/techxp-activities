@@ -18,5 +18,5 @@ setcookie(session_name(), "", [
 ]);
 session_destroy();
 
-header("Location: login.php", true, 303);
+header("Location: " . appUrl("lesson1/login.php"), true, 303);
 exit;

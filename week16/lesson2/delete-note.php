@@ -29,5 +29,5 @@ if ($stmt->rowCount() === 0) {
     exit("Note not found.");
 }
 
-header("Location: index.php?deleted=1", true, 303);
+header("Location: " . appUrl("lesson2/index.php?deleted=1"), true, 303);
 exit;

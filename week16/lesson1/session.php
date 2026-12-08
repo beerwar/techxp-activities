@@ -1,6 +1,5 @@
 <?php
-ini_set("display_errors", "0");
-ini_set("log_errors", "1");
+require_once __DIR__ . "/../environment.php";
 ini_set("session.use_strict_mode", "1");
 ini_set("session.use_only_cookies", "1");
 session_name("week16_session");
@@ -10,7 +9,7 @@ $local = in_array($_SERVER["SERVER_NAME"] ?? "", ["localhost", "127.0.0.1", "::1
 
 session_set_cookie_params([
     "lifetime" => 0,
-    "path" => dirname($_SERVER["SCRIPT_NAME"], 2) . "/",
+    "path" => appUrl(""),
     "httponly" => true,
     "secure" => $https || !$local,
     "samesite" => "Lax"
