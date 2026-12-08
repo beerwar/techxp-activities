@@ -20,3 +20,29 @@ I used a copy of my Week 10 project on the debug/week17 branch and tested it aga
 6. Verify: I expected the other two changes to remain intact. PHP syntax passed, the empty-result message appeared, and the new title and button still rendered.
 
 [Debugging commits](https://github.com/beerwar/techxp-17/commit/a4b1923)
+
+Week 17 Lesson 2 - Task 2
+
+I used a local copy of my Week 12 API page in XAMPP.
+
+| Panel | What I observed |
+|---|---|
+| [Console](images/console.png) | The fetch received HTTP 500 and loadStudents() threw an error. |
+| [Network](images/network.png) | The request without a valid API key returned HTTP 401 and an unauthorized JSON response. |
+| [Elements](images/elements.png) | The color from #refresh won over the button selector because it has higher specificity. |
+| [Sources](images/sources.png) | A debugger statement paused loadStudents() with loading set to true, page set to 1 and totalPages set to 0. |
+| [Application](images/application.png) | My anonymous test session had HttpOnly and SameSite=Lax, but not Secure on local HTTP. The cookie value is redacted. |
+
+Apache error log:
+
+```text
+[08-Dec-2026 22:18:15 Asia/Manila] PHP Fatal error: Uncaught RuntimeException: Week 17 deliberate debug failure in C:\xampp\htdocs\week17-devtools\api\students.php:9
+```
+
+The line I added temporarily at line 9 of the API copy was:
+
+```php
+throw new RuntimeException("Week 17 deliberate debug failure");
+```
+
+I traced the 500 to the PHP error log, restored the endpoint, and confirmed that the request returned 401 again. The original Week 12 files and database were not changed. The temporary lab and browser profile were removed.
