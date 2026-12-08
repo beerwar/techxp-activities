@@ -12,6 +12,7 @@ $notes = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 16 - Manage Notes</title>
+    <link rel="icon" type="image/svg+xml" href="<?= e(appUrl("lesson1/assets/favicon.svg")) ?>">
 </head>
 <body>
     <h1>Manage Notes</h1>
