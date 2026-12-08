@@ -32,3 +32,28 @@ I exported the schema from the rehearsal database using mysqldump --no-data, rem
 | Generated login link in Rehearsal B | Correct subfolder |
 
 The debug checks used a separate local probe, not the live site.
+
+Week 18 Lesson 2 - Task 1
+
+I measured the [live registration page](https://2450121.techxp.me/week17-18/week16/lesson1/register.php) using Lighthouse mobile. I chose registration because it had the larger HTML response of the two public entry pages.
+
+| Metric | Baseline |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 97 |
+| Best Practices | 92 |
+| SEO | 82 |
+| LCP | 1.2 s |
+| CLS | 0 |
+| Transferred bytes | 2,482 |
+
+[Lighthouse baseline](images/lighthouse-before.png)
+
+For the network measurement, I used Edge mobile emulation (390 x 844), disabled cache and simulated Slow 4G at 1.6 Mbps download, 0.75 Mbps upload and 150 ms latency. The transferred byte total uses the browser network events and is from a separate run.
+
+| Rank | Request | Transferred | Verdict |
+|---|---|---:|---|
+| 1 | register.php | 1,924 B | The registration form needs this HTML; it is already small and compressed with zstd. |
+| 2 | lesson1/assets/favicon.svg | 558 B | The site icon is already a small vector image and uses Brotli compression. |
+
+Only two network requests completed, so there are no other assets to rank. There are no photos on this page and its scripts elsewhere already use defer. SEO is the main improvement opportunity. Lighthouse reported a missing meta description and an invalid robots.txt with 192 errors.
