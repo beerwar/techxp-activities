@@ -57,3 +57,19 @@ For the network measurement, I used Edge mobile emulation (390 x 844), disabled 
 | 2 | lesson1/assets/favicon.svg | 558 B | The site icon is already a small vector image and uses Brotli compression. |
 
 Only two network requests completed, so there are no other assets to rank. There are no photos on this page and its scripts elsewhere already use defer. SEO is the main improvement opportunity. Lighthouse reported a missing meta description and an invalid robots.txt with 192 errors.
+
+Week 18 Lesson 2 - Task 2
+
+I checked the same live registration page separately for images, deferred scripts and compression. The app already had these optimizations where applicable, so I did not add unnecessary images, change working script tags or turn compression off.
+
+I used Edge mobile emulation at 390 x 844, cache disabled, 1.6 Mbps download, 0.75 Mbps upload and 150 ms latency for each run. I compared the compressed HTML body separately because the browser did not request the favicon again on repeat navigation.
+
+| Check | Before (HTML body) | After audit (HTML body) | Result |
+|---|---:|---:|---|
+| Resize and convert images | 1,042 B | 1,043 B | N/A - no photo or img tags |
+| Add defer | 1,043 B | 1,041 B | Already present on all three script tags; none on registration |
+| Enable compression | 1,041 B | 1,042 B | Already active; HTML uses zstd and SVG uses Brotli |
+
+The original HTML body was 2,078 B and the final compressed body was 1,042 B, about 49.9% smaller. The fresh repeat run transferred 2,659 B including the favicon. The three following navigations transferred 1,832 B, 1,797 B and 1,795 B respectively, with no new favicon request. These are repeat measurements, not gains from code changes.
+
+The live dashboard.js matched the committed file and returned HTTP 200. All 17 registration unit tests passed. No new optimization was necessary on this app. The literal three-change exercise and separate Lighthouse after-runs were not performed; the measurements above verify the existing optimizations instead.
