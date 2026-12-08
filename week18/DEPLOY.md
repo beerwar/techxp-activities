@@ -25,8 +25,8 @@ Deploy
 Secure
 
 - [x] Existing HTTPS certificate works; HTTP redirects with 301 and the live cookie has Secure, HttpOnly and SameSite=Lax.
-- [x] Production configuration warning probe: display_errors=0, log_errors=1. The warning was hidden from the private HTTP response and recorded in the log.
-- [ ] Direct PHP-FPM warning test: origin-only TLS verification failed and the follow-up probe could not be executed. The private server test passed; temporary probes were removed.
+- [x] Production configuration warning probe: display_errors=0, log_errors=1. The warning was hidden from the private HTTP response and recorded in the log. The saved TechXP log was checked again: PHP Warning: Week18 controlled warning 6c75268a10db (8 December 2026, 19:24:11 Europe/Berlin).
+- [ ] Direct PHP-FPM warning test: origin-only TLS verification failed and the follow-up probe could not be executed. The private server test passed; temporary probes were removed. The PHP-FPM error.log viewer displayed no entries during the manual check.
 - [x] No SQL, Git metadata, real config or temporary PHP probes in the deployed directory.
 - [x] Removed the synthetic test account and note; directory request returns 403.
 
@@ -43,7 +43,7 @@ Smoke test
 | Deleted note unavailable | 404 | 404 |
 | Logout and protect dashboard | Passed | Passed |
 | Update note | N/A - no edit feature | N/A - no edit feature |
-| Other account cannot view owner's note | Passed in Task 2 | Not reverified for this release |
+| Other account cannot view owner's note | Passed in Task 2 | Manual test: 404 Note not found ([screenshot](images/idor-live-404.png)) |
 | Registration fits 390 x 844 viewport | Passed | Passed |
 | Browser console | 0 errors | 1 CSP violation on registration and login; no failed resource requests |
 | Physical phone on mobile data | N/A - local rehearsal | Passed - all six checks |
