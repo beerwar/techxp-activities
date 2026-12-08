@@ -2,7 +2,7 @@ Week 18 Lesson 1 - Task 3
 
 Deployment
 
-Release: bb8089a (Week 18 Lesson 1 - Task 2: Make It Portable Core)
+Release: 115571a (favicon fix); previous runtime release: bb8089a.
 
 Track A: [Local rehearsal](http://localhost/week18-rehearsal-b/week16/lesson1/register.php)
 
@@ -12,12 +12,12 @@ Before
 
 - [x] Committed and pushed the portable release; 17 unit tests and the local release journeys passed.
 - [x] Backed up the previous live code and all three empty application tables to my PC, outside the repository.
-- [x] Kept the previous release directory for rollback.
+- [x] Kept both previous release directories and downloaded code backups for rollback.
 
 Deploy
 
 - [x] Uploaded an archive from the same clean Git revision as Track A using secure file transfer.
-- [x] Verified the archive checksum, PHP syntax and all 17 deployed file hashes.
+- [x] Verified the release archive checksum, PHP syntax and all 18 deployed file hashes.
 - [x] Local database schema imported and verified. Reused the existing three empty prefixed tables on TechXP; a new database or schema migration was not needed.
 - [x] External config.php kept in place with debug disabled.
 - [x] Runtime files 644, directories 755, external configuration 600.
@@ -26,7 +26,7 @@ Secure
 
 - [x] Existing HTTPS certificate works; HTTP redirects with 301 and the live cookie has Secure, HttpOnly and SameSite=Lax.
 - [x] Production configuration warning probe: display_errors=0, log_errors=1. The warning was hidden from the private HTTP response and recorded in the log.
-- [ ] Direct PHP-FPM warning test: origin-only TLS verification failed, so I used a private loopback PHP server on the host with the live environment loader instead. Both temporary probes were removed.
+- [ ] Direct PHP-FPM warning test: origin-only TLS verification failed and the follow-up probe could not be executed. The private server test passed; temporary probes were removed.
 - [x] No SQL, Git metadata, real config or temporary PHP probes in the deployed directory.
 - [x] Removed the synthetic test account and note; directory request returns 403.
 
@@ -45,10 +45,10 @@ Smoke test
 | Update note | N/A - no edit feature | N/A - no edit feature |
 | Other account cannot view owner's note | Passed in Task 2 | Not reverified for this release |
 | Registration fits 390 x 844 viewport | Passed | Passed |
-| Browser console | 0 errors | 2 errors (1 CSP, 1 other) |
+| Browser console | 0 errors | 1 CSP violation on registration and login; no failed resource requests |
 | Physical phone on mobile data | N/A - local rehearsal | Pending |
 
-The functional smoke test used HTTP requests. Edge mobile emulation checked the registration page, not every page on a real phone.
+The functional smoke test used HTTP requests on bb8089a. The favicon-only update passed all 17 unit tests, server PHP syntax checks and the repeated browser checks. Edge mobile emulation checked registration and live login, not every page on a real phone.
 
 A vs B differences
 
@@ -58,6 +58,4 @@ A vs B differences
 | Separate database | Three prefixed tables | Hosting account is limited to one database. |
 | HTTP | HTTPS with 301 redirect | Existing hosted certificate and redirect; Secure cookie enabled on HTTPS. |
 | PHP 8.3.30 / MariaDB 10.4.32 | PHP CLI 8.4.26 / MySQL 8.4.11-11 | Different installed versions. |
-| No registration console errors | One CSP violation and one other error | Hosted response differs; earlier checks suggested an injected Cloudflare script. The exact causes were not established in this run. |
-
-Rollback: restore the previous application directory from the private server backup or the downloaded code archive. The database backup contains the three table definitions and no rows. No database restoration or migration was needed for this release.
+| No registration console errors | One CSP violation | Cloudflare adds an inline script that the existing CSP blocks. The missing favicon caused a separate 404; the local SVG favicon fixed it on both tracks. I kept the CSP unchanged. |
