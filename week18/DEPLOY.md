@@ -46,9 +46,9 @@ Smoke test
 | Other account cannot view owner's note | Passed in Task 2 | Not reverified for this release |
 | Registration fits 390 x 844 viewport | Passed | Passed |
 | Browser console | 0 errors | 1 CSP violation on registration and login; no failed resource requests |
-| Physical phone on mobile data | N/A - local rehearsal | Pending |
+| Physical phone on mobile data | N/A - local rehearsal | Passed - all six checks |
 
-The functional smoke test used HTTP requests on bb8089a. The favicon-only update passed all 17 unit tests, server PHP syntax checks and the repeated browser checks. Edge mobile emulation checked registration and live login, not every page on a real phone.
+The functional smoke test used HTTP requests on bb8089a. The favicon-only update passed all 17 unit tests, server PHP syntax checks and the repeated browser checks. Edge mobile emulation checked registration and live login. I also confirmed all six phone checks using mobile data: register, log in, create a note, open it, delete it and log out.
 
 A vs B differences
 
